@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>All india no 1</title>
+  <!-- Load Tailwind CSS for responsive layout and clean design tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    .tab-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+    .section {
+      display: none;
+    }
+    .section.active {
+      display: block;
+    }
+    .card:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="bg-[#f1f5f9] text-[#0f172a] pb-16 min-h-screen">
+
+  <!-- Sticky Header -->
+  <header class="bg-[#0f172a] text-white p-4 sticky top-0 z-50 shadow-md">
+    <div class="max-w-[760px] mx-auto">
+      <h1 class="text-xl font-bold mb-1">All india no 1</h1>
+      <p class="text-xs text-[#cbd5e1] leading-snug">
+        20 Zaroori Rozgar Kaam, Ride &amp; Travel, Online Bazaar, Fast Delivery
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="p-3.5 max-w-[760px] mx-auto">
+
+    <!-- 5 Navigation Tabs -->
+    <nav class="grid grid-cols-2 gap-2 mb-4" aria-label="Service Categories">
+      <button type="button" class="tab-btn active p-3 border border-[#cbd5e1] rounded-[10px] bg-white text-[13px] font-bold text-[#1e293b] cursor-pointer text-center transition" data-tab="rozgar" onclick="showTab('rozgar', this)">
+        1. Rozgar (20 Kaam)
+      </button>
+      <button type="button" class="tab-btn p-3 border border-[#cbd5e1] rounded-[10px] bg-white text-[13px] font-bold text-[#1e293b] cursor-pointer text-center transition" data-tab="ride" onclick="showTab('ride', this)">
+        2. Ride &amp; Travel
+      </button>
+      <button type="button" class="tab-btn p-3 border border-[#cbd5e1] rounded-[10px] bg-white text-[13px] font-bold text-[#1e293b] cursor-pointer text-center transition" data-tab="bazaar" onclick="showTab('bazaar', this)">
+        3. Online Bazaar
+      </button>
+      <button type="button" class="tab-btn p-3 border border-[#cbd5e1] rounded-[10px] bg-white text-[13px] font-bold text-[#1e293b] cursor-pointer text-center transition" data-tab="delivery" onclick="showTab('delivery', this)">
+        4. Fast Delivery Hub
+      </button>
+      <button type="button" class="tab-btn col-span-2 p-3 border border-[#16a34a] rounded-[10px] bg-[#16a34a] hover:bg-green-700 text-white text-sm font-bold cursor-pointer text-center shadow-sm transition" data-tab="addmore" onclick="showTab('addmore', this)">
+        5. + Naya Kaam Jorein
+      </button>
+    </nav>
+
+    <!-- 1. Rozgar Section -->
+    <section id="rozgar" class="section active">
+      <h2 class="text-[17px] font-bold mb-3 text-[#0f172a]">1. Rozgar — 20 Kaam</h2>
+      <div id="rozgarGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 2. Ride & Travel Section -->
+    <section id="ride" class="section">
+      <h2 class="text-[17px] font-bold mb-3 text-[#0f172a]">2. Ride &amp; Travel</h2>
+      <div id="rideGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 3. Online Bazaar Section -->
+    <section id="bazaar" class="section">
+      <h2 class="text-[17px] font-bold mb-3 text-[#0f172a]">3. Online Bazaar</h2>
+      <div id="bazaarGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 4. Fast Delivery Hub Section -->
+    <section id="delivery" class="section">
+      <h2 class="text-[17px] font-bold mb-3 text-[#0f172a]">4. Fast Delivery Hub</h2>
+      <div id="deliveryGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 5. Add New Work Form Section -->
+    <section id="addmore" class="section">
+      <h2 class="text-[17px] font-bold mb-3 text-[#0f172a]">5. + Naya Kaam Jorein</h2>
+      <div class="bg-white border border-[#cbd5e1] rounded-xl p-3.5 mb-3.5 shadow-sm">
+        <label for="categorySelect" class="block text-[13px] font-bold mb-1.5 text-[#334155]">Section</label>
+        <select id="categorySelect" class="w-full p-2.5 mb-3 border border-[#94a3b8] rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]">
+          <option value="rozgar">1. Rozgar</option>
+          <option value="ride">2. Ride &amp; Travel</option>
+          <option value="bazaar">3. Online Bazaar</option>
+          <option value="delivery">4. Fast Delivery Hub</option>
+        </select>
+
+        <label for="newWorkName" class="block text-[13px] font-bold mb-1.5 text-[#334155]">Kaam ka naam</label>
+        <input id="newWorkName" type="text" placeholder="Jaise: Solar Repair" class="w-full p-2.5 mb-3 border border-[#94a3b8] rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]" />
+
+        <label for="newWorkDesc" class="block text-[13px] font-bold mb-1.5 text-[#334155]">Jaankari</label>
+        <input id="newWorkDesc" type="text" placeholder="Commission based kaam" class="w-full p-2.5 mb-3 border border-[#94a3b8] rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#2563eb]" />
+
+        <!-- Inline Error/Message Box (No alert()) -->
+        <div id="formMessage" class="hidden mb-3 p-2.5 rounded-lg text-xs font-semibold bg-[#fee2e2] text-[#b91c1c] border border-red-200"></div>
+
+        <button type="button" onclick="addNewWork()" class="w-full bg-[#16a34a] hover:bg-green-700 text-white border-none p-3 rounded-lg text-[15px] font-bold cursor-pointer transition">
+          + List mein Jorein
+        </button>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <div id="statusBar" class="mt-4 bg-[#e0f2fe] border border-[#7dd3fc] p-3 rounded-[10px] text-[13px] text-[#0c4a6e] font-semibold">
+      Kisi bhi kaam par click karein.
+    </div>
+
+  </main>
+
+  <script>
+    // Default data for all 4 service categories
+    const defaultData = {
+      rozgar: [
+        { name: "इलेक्ट्रिशियन", desc: "Bijli fitting aur repair", custom: false },
+        { name: "प्लंबर", desc: "Paani aur pipe ka kaam", custom: false },
+        { name: "घर की सफाई", desc: "Deep cleaning", custom: false },
+        { name: "AC रिपेयर", desc: "AC service", custom: false },
+        { name: "फ्रिज रिपेयर", desc: "Fridge repair", custom: false },
+        { name: "वॉशिंग मशीन रिपेयर", desc: "Machine service", custom: false },
+        { name: "पेंटर", desc: "Ghar paint", custom: false },
+        { name: "कारपेंटर", desc: "Furniture kaam", custom: false },
+        { name: "वेल्डर", desc: "Lohe ka kaam", custom: false },
+        { name: "राजमिस्त्री", desc: "Plaster kaam", custom: false },
+        { name: "मजदूर", desc: "Loading / majdoori", custom: false },
+        { name: "ड्राइवर", desc: "Car / commercial", custom: false },
+        { name: "कुक", desc: "Ghar ka khana", custom: false },
+        { name: "डिलीवरी बॉय", desc: "Parcel delivery", custom: false },
+        { name: "सिक्योरिटी गार्ड", desc: "Suraksha", custom: false },
+        { name: "घरेलू कामगार", desc: "Home helper", custom: false },
+        { name: "ब्यूटीशियन", desc: "Salon at home", custom: false },
+        { name: "मोबाइल रिपेयर", desc: "Phone repair", custom: false },
+        { name: "कंप्यूटर रिपेयर", desc: "Laptop / PC service", custom: false },
+        { name: "गार्डनिंग करने वाले", desc: "Podho ki dekhbhal", custom: false }
+      ],
+      ride: [
+        { name: "Bike Ride", desc: "City ride", custom: false },
+        { name: "Auto Booking", desc: "Auto", custom: false },
+        { name: "Cab / Taxi", desc: "AC car", custom: false },
+        { name: "Outstation Travel", desc: "Bahar safar", custom: false },
+        { name: "Parcel Pickup", desc: "Parcel", custom: false },
+        { name: "Loading Vehicle", desc: "Shifting", custom: false }
+      ],
+      bazaar: [
+        { name: "Daily Grocery", desc: "Rashan & sabzi", custom: false },
+        { name: "Electronics", desc: "Gadgets", custom: false },
+        { name: "Home & Kitchen", desc: "Ghar ka saman", custom: false },
+        { name: "Fashion & Kapde", desc: "Kapde", custom: false },
+        { name: "Medicine Delivery", desc: "Dawa", custom: false },
+        { name: "Books & Stationery", desc: "Books", custom: false }
+      ],
+      delivery: [
+        { name: "Same-Day Delivery", desc: "Aaj hi order", custom: false },
+        { name: "Local Shop Order", desc: "Aas-paas ki dukaan", custom: false },
+        { name: "Food Delivery", desc: "Khana", custom: false },
+        { name: "Bulk Order Supply", desc: "Wholesale", custom: false }
+      ]
+    };
+
+    const STORAGE_KEY = "allIndiaNo1V1";
+    let appData = defaultData;
+
+    // Safely load saved data from localStorage
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        appData = JSON.parse(saved);
+      }
+    } catch (e) {
+      appData = defaultData;
+    }
+
+    // Save data back to localStorage
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.warn("Storage save failed:", e);
+      }
+    }
+
+    // Escape HTML to prevent XSS from user input
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Render all 4 category grids
+    function renderAll() {
+      ["rozgar", "ride", "bazaar", "delivery"].forEach((cat) => {
+        const grid = document.getElementById(cat + "Grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        (appData[cat] || []).forEach((item, index) => {
+          const card = document.createElement("div");
+          card.className = "card bg-white border border-[#e2e8f0] rounded-xl p-3.5 cursor-pointer shadow-sm transition hover:border-blue-300";
+          card.innerHTML = `
+            <h3 class="text-sm font-bold text-[#0f172a] mb-1">${escapeHtml(item.name)}</h3>
+            <p class="text-xs text-[#64748b] leading-snug">${escapeHtml(item.desc)}</p>
+            ${item.custom ? `<button type="button" class="mt-2 bg-[#fee2e2] hover:bg-red-200 text-[#b91c1c] border-none px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer" onclick="deleteWork(event, '${cat}', ${index})">Hata dein</button>` : ""}
+          `;
+          card.onclick = () => selectItem(item.name + " — " + item.desc);
+          grid.appendChild(card);
+        });
+      });
+    }
+
+    // Add a new custom work item
+    function addNewWork() {
+      const cat = document.getElementById("categorySelect").value;
+      const nameInput = document.getElementById("newWorkName");
+      const descInput = document.getElementById("newWorkDesc");
+      const formMsg = document.getElementById("formMessage");
+
+      const name = nameInput.value.trim();
+      const desc = descInput.value.trim() || "Commission based service";
+
+      if (!name) {
+        formMsg.textContent = "Pehle kaam ka naam likhein.";
+        formMsg.classList.remove("hidden");
+        nameInput.focus();
+        return;
+      }
+
+      formMsg.classList.add("hidden");
+      appData[cat].push({ name, desc, custom: true });
+      saveData();
+      renderAll();
+
+      nameInput.value = "";
+      descInput.value = "";
+
+      const targetBtn = document.querySelector(`.tab-btn[data-tab="${cat}"]`);
+      showTab(cat, targetBtn);
+      selectItem("Naya kaam jud gaya: " + name);
+    }
+
+    // Delete a custom work item
+    function deleteWork(event, cat, index) {
+      event.stopPropagation();
+      appData[cat].splice(index, 1);
+      saveData();
+      renderAll();
+      selectItem("Kaam hata diya gaya.");
+    }
+
+    // Update the status bar text
+    function selectItem(text) {
+      const statusBar = document.getElementById("statusBar");
+      if (statusBar) {
+        statusBar.textContent = "Chuna gaya: " + text;
+      }
+    }
+
+    // Switch between tabs
+    function showTab(tabId, btn) {
+      document.querySelectorAll(".section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      const targetSec = document.getElementById(tabId);
+      if (targetSec) targetSec.classList.add("active");
+      if (btn) btn.classList.add("active");
+    }
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>
