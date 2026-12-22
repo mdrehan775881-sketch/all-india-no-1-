@@ -365,16 +365,7 @@ function sendWaitlistToAdmin() {
   const serviceName = (typeof selectedService !== "undefined" && selectedService) ? selectedService : "Service";
   const adminPhone = (typeof ADMIN_PHONE !== "undefined" && ADMIN_PHONE) ? ADMIN_PHONE : "917758817826";
 
-  const msg =
-    "WAITLIST / NO WORKER (" + serviceName + ")\n" +
-    "Naam: " + ((nameEl && nameEl.value) || "-") + "\n" +
-    "Phone: " + ((phoneEl && phoneEl.value) || "-") + "\n" +
-    "Area: " + ((areaEl && areaEl.value) || "-") + "\n" +
-    "Kaam: " + ((workEl && workEl.value) || "-");
-
-  window.open("https://wa.me/" + adminPhone + "?text=" + encodeURIComponent(msg), "_blank");
-}
-
+  
 
     
 </script>
