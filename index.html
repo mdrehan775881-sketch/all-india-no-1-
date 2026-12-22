@@ -335,7 +335,7 @@ function sendOrderToAdmin() {
   window.open(`https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 function assignWorkerMessage() {
-  const msg = `KAAM ASSIGN (${selectedService})\nCustomer: ${custName.value||'-'}\nPhone: ${custPhone.value||'-'}\nArea: ${custArea.value||'-'}\nKaam: ${custWork.value||'-'}\n\nAccept karne ke liye HAAN reply karein.`;
+  const msg = `KAAM ASSIGN (${selectedService})\nCustomer: ${custName.value||'-'}\nPhone: ${custPhone.value||'-'}\nArea: ${custArea.value||'-'}\nKaam: ${custWork.value||'-'}\n\nAccept karne ke liye HAAN reply karein.`
   window.open(`https://wa.me/${workersDB[0].phone}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
