@@ -378,9 +378,14 @@ document.addEventListener("click", function(e) {document.addEventListener("click
   const found = services.find(s => text.startsWith(s));
   if (found && text.length < 80) openOrderModal(found);
 });
-
-  
-
+  function sendWaitlistToAdmin() {
+  const name = (document.getElementById("custName")?.value || "").trim() || "-";
+  const phone = (document.getElementById("custPhone")?.value || "").trim() || "-";
+  const area = (document.getElementById("custArea")?.value || "").trim() || "-";
+  const work = (document.getElementById("custWork")?.value || "").trim() || "-";
+  const msg = `WAITLIST / NO WORKER (${selectedService})\nNaam: ${name}\nPhone: ${phone}\nArea: ${area}\nKaam: ${work}`;
+  window.open(`https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+}
     
 </script>
 </body>
