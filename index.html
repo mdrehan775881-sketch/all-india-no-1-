@@ -1,8 +1,4 @@
 
-
-
-
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -395,7 +391,14 @@ document.addEventListener("click", function(e) {document.addEventListener("click
   const work = (document.getElementById("custWork")?.value || "").trim() || "-";
   const msg = `WAITLIST / NO WORKER (${selectedService})\nNaam: ${name}\nPhone: ${phone}\nArea: ${area}\nKaam: ${work}`;
   window.open(`https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+}function openAddWorkFallback() {
+  const kaam = prompt("Naya kaam ka naam likhein:");
+  if (!kaam) return;
+  const area = prompt("Area / Shehar likhein:") || "-";
+  const msg = `NAYA KAAM JOREIN\nKaam: ${kaam.trim()}\nArea: ${area.trim()}`;
+  window.open(`https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
 }
+
     
 </script>
 </body>
