@@ -341,7 +341,36 @@ function assignWorkerMessage() {
 document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
   if (a.innerText.includes("WhatsApp Inquiry")) a.innerText = "Help / Support";
 });
-document.addEventListener("click", function(e) {
+document.addEventListener("click", function(e) {document.addEventListener("click", function(e) {
+  const card = e.target.closest(".card, .service-card, .item, [data-service], div, button");
+  if (!card) return;
+  if (
+    card.closest("#orderModal") ||
+    card.classList.contains("tab-btn") ||
+    card.closest(".tab-btn") ||
+    card.closest("form") ||
+    card.matches("input, textarea, select, label, a[href*='wa.me']")
+  ) return;
+
+  const rawText = (card.innerText || "").trim();
+  const title = rawText.split("\n")[0].trim();
+  if (!title || title.length > 60) return;
+
+  const blocked = [
+    "Rozgar (20 Kaam)",
+    "Ride & Travel",
+    "Online Bazaar",
+    "Fast Delivery Hub",
+    "Naya Kaam Jorein",
+    "Help / Support",
+    "Order Book Karein",
+    "Karmchari ko Kaam Assign Karein"
+  ];
+  if (blocked.some(b => title.includes(b))) return;
+
+  openOrderModal(title);
+});
+
   const card = e.target.closest("div, button");
   if (!card || card.closest("#orderModal")) return;
   const text = (card.innerText || "").trim();
