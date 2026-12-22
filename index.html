@@ -375,32 +375,8 @@ function sendWaitlistToAdmin() {
   window.open("https://wa.me/" + adminPhone + "?text=" + encodeURIComponent(msg), "_blank");
 }
 
-function renderWorkerBox(serviceName) {
-  const workerBox = document.getElementById("workerList");
-  if (!workerBox) return;
 
-  const list = WORKERS_BY_SERVICE[serviceName] || [];
-  if (list.length === 0) {
-    workerBox.innerHTML =
-      '<div style="background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:8px;color:#9a3412;font-size:13px;">' +
-        '<b>Abhi is kaam ke liye worker uplabdh nahi hai.</b><br>' +
-        'Waitlist mein request bhejein; slot milte hi sampark kiya jayega.' +
-        '<button type="button" onclick="sendWaitlistToAdmin()" style="width:100%;margin-top:8px;padding:9px;background:#ea580c;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;">' +
-          'Waitlist / Callback Bhejein' +
-        '</button>' +
-      '</div>';
-    return;
-  }
-
-  workerBox.innerHTML = list.map(function (w) {
-    return (
-      '<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">' +
-        '<div>' +
-          '<div style="font-weight:600;color:#0f172a;">' + w.name + '</div>' +
-          '<div style="font-size:12px;color:#64748b;">' + w.area + '</div>' +
-        '</div>' +
-        '<div style="display:flex;gap:6px;">' +
-          '<a href="tel:+' + w.phone + '" style="background:#0f172a;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:non
+    
 </script>
 </body>
 </html>
