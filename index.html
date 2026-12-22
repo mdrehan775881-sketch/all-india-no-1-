@@ -348,22 +348,7 @@ document.addEventListener("click", function(e) {
   const services = ["इलेक्ट्रिशियन","प्लंबर","घर की सफाई","AC रिपेयर","फ्रिज रिपेयर","वॉशिंग मशीन रिपेयर","पेंटर","कारपेंटर","वेल्डर","राजमिस्त्री","मजदूर","ड्राइवर","कुक","डिलीवरी बॉय","सिक्योरिटी गार्ड","घरेलू कामगार","ब्यूटीशियन","मोबाइल रिपेयर","कंप्यूटर रिपेयर","गार्डनिंग"];
   const found = services.find(s => text.startsWith(s));
   if (found && text.length < 80) openOrderModal(found);
-});const WORKERS_BY_SERVICE = {
-  "इलेक्ट्रिशियन": [
-    { name: "Demo Worker 1", phone: "917758817826", area: "Local Area" }
-  ],
-  "प्लंबर": [
-    { name: "Demo Worker 2", phone: "917758817826", area: "Nearby Area" }
-  ]
-};
-
-function sendWaitlistToAdmin() {
-  const nameEl = document.getElementById("custName");
-  const phoneEl = document.getElementById("custPhone");
-  const areaEl = document.getElementById("custArea");
-  const workEl = document.getElementById("custWork");
-  const serviceName = (typeof selectedService !== "undefined" && selectedService) ? selectedService : "Service";
-  const adminPhone = (typeof ADMIN_PHONE !== "undefined" && ADMIN_PHONE) ? ADMIN_PHONE : "917758817826";
+});
 
   
 
