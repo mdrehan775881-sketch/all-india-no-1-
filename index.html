@@ -366,7 +366,17 @@ document.addEventListener("click", function(e) {document.addEventListener("click
     "Order Book Karein",
     "Karmchari ko Kaam Assign Karein"
   ];
-  if (blocked.some(b => title.includes(b))) return;
+  if (blocked.some(b => title.includes(b))) return;  if (title.includes("Naya Kaam Jorein") || title.includes("+ List mein Jorein")) {
+    const addBox = document.getElementById("addWorkSection") || document.getElementById("nayaKaamModal");
+    if (addBox) {
+      addBox.style.display = "block";
+      addBox.scrollIntoView({ behavior: "smooth" });
+    } else {
+      openAddWorkFallback();
+    }
+    return;
+  }
+
 
   openOrderModal(title);
 });
