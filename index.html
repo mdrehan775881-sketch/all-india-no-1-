@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="all' india no 1 — हर काम का एक समाधान, हर व्यक्ति को रोजगार। Commission-based Rozgar, Ride, Bazaar & Delivery platform." />
+  <title>all' india no 1 — हर काम का एक समाधान, हर व्यक्ति को रोजगार।</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #0f172a; }
+    header { background: #0f172a; color: #fff; padding: 16px; }
+    header h1 { margin: 0 0 4px; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .sub-strip { background: #1e293b; color: #e2e8f0; padding: 8px 16px; font-size: 12px; line-height: 1.4; }
+    main { max-width: 860px; margin: 0 auto; padding: 14px 14px 104px; }
+    .tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    button { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 11px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    button.green { background: #16a34a; color: #fff; border-color: #16a34a; width: 100%; margin-top: 10px; }
+    button.dark { background: #0f172a; color: #fff; border-color: #0f172a; }
+    button.danger { background: #fee2e2; color: #991b1b; border-color: #fca5a5; padding: 6px 10px; font-size: 12px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .info-box { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 10px; line-height: 1.45; }
+    .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .item-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: #e0f2fe; color: #0369a1; font-weight: 600; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 9px 0 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #fff; color: #0f172a; }
+    .muted { color: #64748b; font-size: 12px; }
+    .status { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: #dcfce7; color: #14532d; font-size: 13px; font-weight: 600; }
+    .chat-log { max-height: 220px; overflow: auto; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; background: #f8fafc; margin-bottom: 8px; }
+    .msg { padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 14px; }
+    .msg.user { background: #dbeafe; }
+    .msg.bot { background: #e2e8f0; }
+    .fab { position: fixed; right: 16px; bottom: 16px; background: #16a34a; color: #fff; border: none; border-radius: 999px; padding: 13px 18px; box-shadow: 0 8px 20px rgba(0,0,0,.2); z-index: 30; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,.65); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 560px; max-height: 90vh; overflow: auto; background: #fff; border-radius: 16px 16px 0 0; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    footer { margin-top: 16px; padding: 12px; border-radius: 12px; background: #fff; border: 1px solid #e2e8f0; font-size: 12px; color: #475569; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>all' india no 1</h1>
+    <p>हर काम का एक समाधान, हर व्यक्ति को रोजगार।</p>
+  </header>
+  <div class="sub-strip">
+    Commission-based model (fixed salary nahi — per-task earning) • Manual WhatsApp leads &amp; waitlist • Phase 2: Payment gateway, cloud DB &amp; auto-verification
+  </div>
+
+  <main>
+    <div class="tabs">
+      <button class="active" data-tab="rozgar" type="button">1. Rozgar (20 Kaam)</button>
+      <button data-tab="ride" type="button">2. Ride &amp; Travel</button>
+      <button data-tab="bazaar" type="button">3. Online Bazaar</button>
+      <button data-tab="delivery" type="button">4. Fast Delivery Hub</button>
+      <button data-tab="register" type="button">6. Worker / Driver / Seller</button>
+      <button data-tab="ai" type="button">7. AI Assistant</button>
+    </div>
+
+    <button id="toggleAddWorkBtn" class="green" type="button">5. + Naya Kaam Jorein</button>
+
+    <section id="addWorkSection" class="card" style="display:none;">
+      <h2 style="margin:0 0 6px; font-size:18px;">5. + Naya Kaam Jorein</h2>
+      <p class="muted">Custom kaam is device/browser ke localStorage mein save hota hai; aap kabhi bhi hata ya reset kar sakte hain.</p>
+      <form id="addWorkForm">
+        <label for="workSection">Section</label>
+        <select id="workSection">
+          <option value="rozgar">1. Rozgar</option>
+          <option value="ride">2. Ride &amp; Travel</option>
+          <option value="bazaar">3. Online Bazaar</option>
+          <option value="delivery">4. Fast Delivery Hub</option>
+        </select>
+
+        <label for="workName">Kaam ka naam</label>
+        <input id="workName" type="text" placeholder="Jaise: Solar Repair" required />
+
+        <label for="workInfo">Jaankari / Commission</label>
+        <input id="workInfo" type="text" placeholder="Commission based kaam" />
+
+        <button class="green" type="submit">+ List mein Jorein</button>
+      </form>
+      <button id="fallbackWaBtn" type="button" style="width:100%; margin-top:8px;">WhatsApp se Naya Kaam Bhejein (Fallback)</button>
+    </section>
+
+    <section id="catalogSection" class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <h2 id="sectionTitle" style="margin:0; font-size:18px;">1. Rozgar — 20 Kaam</h2>
+        <button id="resetCustomBtn" class="danger" type="button">Custom Reset</button>
+      </div>
+      <div id="sectionExtraBox" class="info-box" style="display:none;"></div>
+      <div id="itemsGrid" class="items-grid"></div>
+
+      <div id="sellerListingBox" class="card" style="display:none; background:#f8fafc;">
+        <h3 style="margin:0 0 6px; font-size:16px;">Seller Registration &amp; Product Listing</h3>
+        <form id="sellerListingForm">
+          <label for="sellerName">Seller / Dukaan ka Naam</label>
+          <input id="sellerName" type="text" required />
+          <label for="sellerPhone">WhatsApp Number</label>
+          <input id="sellerPhone" type="tel" required />
+          <label for="productTitle">Product / Item</label>
+          <input id="productTitle" type="text" required />
+          <label for="productPrice">Price / Commission Note</label>
+          <input id="productPrice" type="text" placeholder="Jaise: ₹499 / Commission basis" required />
+          <button class="green" type="submit">WhatsApp par Product List Karein</button>
+        </form>
+      </div>
+
+      <div id="driverRegBox" class="card" style="display:none; background:#f8fafc;">
+        <h3 style="margin:0 0 6px; font-size:16px;">Driver Registration (Ride &amp; Travel)</h3>
+        <form id="driverQuickForm">
+          <label for="drvName">Driver ka Naam</label>
+          <input id="drvName" type="text" required />
+          <label for="drvPhone">WhatsApp Number</label>
+          <input id="drvPhone" type="tel" required />
+          <label for="drvVehicle">Gaadi / Vehicle Type</label>
+          <input id="drvVehicle" type="text" placeholder="Auto / Sedan / SUV / Bike" required />
+          <label for="drvArea">Area / Route</label>
+          <input id="drvArea" type="text" required />
+          <button class="green" type="submit">WhatsApp par Driver Register Karein</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="registerSection" class="card" style="display:none;">
+      <h2 style="margin:0 0 6px; font-size:18px;">Worker / Driver / Seller Registration</h2>
+      <p class="muted">Fixed salary nahi — kaam poora hone par commission basis par earning hogi.</p>
+      <form id="regForm">
+        <label for="regRole">Role</label>
+        <select id="regRole">
+          <option value="Independent Worker (Rozgar)">Independent Worker (Rozgar)</option>
+          <option value="Driver (Ride & Travel)">Driver (Ride &amp; Travel)</option>
+          <option value="Seller (Online Bazaar)">Seller (Online Bazaar)</option>
+          <option value="Delivery Partner">Delivery Partner</option>
+        </select>
+        <label for="regName">Naam</label>
+        <input id="regName" type="text" required />
+        <label for="regPhone">Mobile / WhatsApp</label>
+        <input id="regPhone" type="tel" required />
+        <label for="regCategory">Category / Vehicle / Product</label>
+        <input id="regCategory" type="text" required />
+        <label for="regArea">Shehar / Area</label>
+        <input id="regArea" type="text" required />
+        <button class="green" type="submit">WhatsApp par Register Karein</button>
+      </form>
+    </section>
+
+    <section id="aiSection" class="card" style="display:none;">
+      <h2 style="margin:0 0 6px; font-size:18px;">AI Assistant</h2>
+      <div id="chatLog" class="chat-log">
+        <div class="msg bot">Namaste! Kaam book karna ho, waitlist mein jaana ho, driver/seller register karna ho ya naya kaam jorna ho — yahan poochhein.</div>
+      </div>
+      <form id="chatForm" style="display:flex; gap:8px;">
+        <input id="chatInput" type="text" placeholder="Apna sawaal likhein..." required />
+        <button class="dark" type="submit">Bhejein</button>
+      </form>
+    </section>
+
+    <div id="statusBox" class="status">Ready — Saare sections, ride/bazaar/delivery forms &amp; waitlist active hain.</div>
+
+    <footer>
+      <strong>Platform Notes:</strong> all' india no 1. No third-party trademarks. Manual WhatsApp lead handling; local custom items stored in browser localStorage. Payment gateway, cloud database &amp; auto-verification deferred to future phases.
+    </footer>
+  </main>
+
+  <button id="helpBtn" class="fab" type="button">Help / Support</button>
+
+  <div id="orderModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle">Booking / Inquiry</strong>
+        <button id="closeModalBtn" type="button">×</button>
+      </div>
+      <form id="orderForm">
+        <label for="custName">Aapka Naam</label>
+        <input id="custName" type="text" required />
+
+        <label for="custPhone">Mobile Number</label>
+        <input id="custPhone" type="tel" required />
+
+        <label for="custArea">Area / Pata</label>
+        <input id="custArea" type="text" required />
+
+        <label for="custWork">Kaam ki Detail</label>
+        <textarea id="custWork" rows="2"></textarea>
+
+        <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-weight:500;">
+          <input id="noWorkerWaitlist" type="checkbox" style="width:auto;" />
+          <span>Abhi is kaam ke liye worker/driver available nahi hai — Waitlist mein daalein (baad mein call/payment)</span>
+        </label>
+
+        <button class="green" type="submit">WhatsApp par Request Bhejein</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const BRAND_NAME = "all' india no 1";
+    const ADMIN_PHONE = "919999999999";
+    const STORAGE_KEY = "all_india_no_1_v1";
+
+    const DEFAULT_DATA = {
+      rozgar: [
+        "इलेक्ट्रिशियन", "प्लंबर", "घर की सफाई", "AC रिपेयर", "फ्रिज रिपेयर",
+        "वॉशिंग मशीन रिपेयर", "पेंटर", "कारपेंटर", "वेल्डर", "राजमिस्त्री",
+        "मजदूर", "ड्राइवर", "कुक", "डिलीवरी बॉय", "सिक्योरिटी गार्ड",
+        "घरेलू कामगार", "ब्यूटीशियन", "मोबाइल रिपेयर", "कंप्यूटर रिपेयर", "गार्डनिंग करने वाले"
+      ].map(name => ({ name, info: "Commission based kaam", custom: false })),
+      ride: [
+        { name: "Auto Ride", info: "Local fare — WhatsApp confirm", custom: false },
+        { name: "Cab / Sedan Booking", info: "City & outstation fare — WhatsApp confirm", custom: false },
+        { name: "Bike Taxi / Commute", info: "Short distance • Commission basis", custom: false }
+      ],
+      bazaar: [
+        { name: "Kirana & Essentials", info: "Seller listed • Commission basis", custom: false },
+        { name: "Electronics & Accessories", info: "Verified seller • Commission basis", custom: false }
+      ],
+      delivery: [
+        { name: "Local Parcel Pickup & Drop", info: "Fast delivery • Distance-based fare", custom: false },
+        { name: "Document / Urgent Courier", info: "Same-day slot • WhatsApp confirm", custom: false }
+      ]
+    };
+
+    const TITLES = {
+      rozgar: "1. Rozgar — 20 Kaam",
+      ride: "2. Ride & Travel",
+      bazaar: "3. Online Bazaar",
+      delivery: "4. Fast Delivery Hub"
+    };
+
+    const EXTRA_INFO = {
+      rozgar: "Independent workers commission basis par kaam karte hain (fixed salary nahi). Worker na mile to Book / Waitlist mein checkbox tick karein.",
+      ride: "Fare info: Kiraya distance, time aur route ke hisaab se WhatsApp par confirm hota hai. Neeche Driver Registration bhi diya hai.",
+      bazaar: "Seller registration aur product listing neeche hai. Orders abhi manual WhatsApp lead se handle hote hain.",
+      delivery: "Pickup/drop aur urgent courier ke liye Book / Waitlist dabayein; slot confirm hone ke baad delivery hoti hai."
+    };
+
+    let currentTab = "rozgar";
+    let selectedService = "";
+
+    function loadCustom() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+      catch { return {}; }
+    }
+
+    function saveCustom(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function sendWhatsApp(lines) {
+      const msg = lines.join("\n");
+      window.open(`https://wa.me/${ADMIN_PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function setTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      const isCatalog = ["rozgar", "ride", "bazaar", "delivery"].includes(tab);
+      document.getElementById("catalogSection").style.display = isCatalog ? "block" : "none";
+      document.getElementById("registerSection").style.display = tab === "register" ? "block" : "none";
+      document.getElementById("aiSection").style.display = tab === "ai" ? "block" : "none";
+      if (isCatalog) {
+        document.getElementById("workSection").value = tab;
+        renderCatalog();
+      }
+    }
+
+    function renderCatalog() {
+      const custom = loadCustom();
+      const base = DEFAULT_DATA[currentTab] || [];
+      const extra = (custom[currentTab] || []).map((item, idx) => ({ ...item, custom: true, idx }));
+      const list = [...base, ...extra];
+
+      document.getElementById("sectionTitle").textContent = TITLES[currentTab];
+      const extraBox = document.getElementById("sectionExtraBox");
+      extraBox.textContent = EXTRA_INFO[currentTab] || "";
+      extraBox.style.display = EXTRA_INFO[currentTab] ? "block" : "none";
+
+      document.getElementById("sellerListingBox").style.display = currentTab === "bazaar" ? "block" : "none";
+      document.getElementById("driverRegBox").style.display = currentTab === "ride" ? "block" : "none";
+
+      const grid = document.getElementById("itemsGrid");
+      grid.innerHTML = "";
+
+      list.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "item-card";
+
+        const top = document.createElement("div");
+        top.innerHTML = `
+          <span class="pill">${item.custom ? "Custom" : "Verified"}</span>
+          <h3 style="margin:6px 0 2px; font-size:16px;">${item.name}</h3>
+          <div class="muted">${item.info || "Commission based"}</div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.style.display = "flex";
+        actions.style.gap = "6px";
+
+        const bookBtn = document.createElement("button");
+        bookBtn.type = "button";
+        bookBtn.className = "active";
+        bookBtn.textContent = "Book / Waitlist";
+        bookBtn.addEventListener("click", () => openOrderModal(item.name));
+        actions.appendChild(bookBtn);
+
+        if (item.custom) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "danger";
+          delBtn.textContent = "Hataayein";
+          delBtn.addEventListener("click", () => {
+            const data = loadCustom();
+            data[currentTab].splice(item.idx, 1);
+            saveCustom(data);
+            renderCatalog();
+            document.getElementById("statusBox").textContent = `Hataya gaya: ${item.name}`;
+          });
+          actions.appendChild(delBtn);
+        }
+
+        card.appendChild(top);
+        card.appendChild(actions);
+        grid.appendChild(card);
+      });
+    }
+
+    function openOrderModal(serviceName) {
+      selectedService = serviceName;
+      document.getElementById("modalTitle").textContent = `${serviceName} — Booking / Waitlist`;
+      document.getElementById("noWorkerWaitlist").checked = false;
+      document.getElementById("orderModal").classList.add("open");
+      document.getElementById("orderModal").setAttribute("aria-hidden", "false");
+    }
+
+    function closeOrderModal() {
+      document.getElementById("orderModal").classList.remove("open");
+      document.getElementById("orderModal").setAttribute("aria-hidden", "true");
+    }
+
+    function openAddWorkFallback() {
+      const kaam = prompt("Naya kaam ka naam likhein:");
+      if (!kaam) return;
+      const area = prompt("Area / Shehar likhein:") || "-";
+      sendWhatsApp([
+        `NAYA KAAM JOREIN (${BRAND_NAME})`,
+        `Kaam: ${kaam.trim()}`,
+        `Area: ${area.trim()}`
+      ]);
+    }
+
+    document.querySelectorAll(".tabs button").forEach(btn => {
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
+    });
+
+    document.getElementById("toggleAddWorkBtn").addEventListener("click", () => {
+      const sec = document.getElementById("addWorkSection");
+      const open = sec.style.display === "none";
+      sec.style.display = open ? "block" : "none";
+      if (open) sec.scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("addWorkForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sec = document.getElementById("workSection").value;
+      const name = document.getElementById("workName").value.trim();
+      const info = document.getElementById("workInfo").value.trim() || "Commission based kaam";
+      if (!name) return;
+
+      const data = loadCustom();
+      data[sec] = data[sec] || [];
+      data[sec].push({ name, info });
+      saveCustom(data);
+
+      document.getElementById("workName").value = "";
+      document.getElementById("workInfo").value = "";
+      setTab(sec);
+      document.getElementById("statusBox").textContent = `Joda gaya: ${name}`;
+    });
+
+    document.getElementById("resetCustomBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderCatalog();
+      document.getElementById("statusBox").textContent = "Custom items reset ho gaye.";
+    });
+
+    document.getElementById("fallbackWaBtn").addEventListener("click", openAddWorkFallback);
+    document.getElementById("closeModalBtn").addEventListener("click", closeOrderModal);
+    document.getElementById("orderModal").addEventListener("click", (e) => {
+      if (e.target.id === "orderModal") closeOrderModal();
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const isWaitlist = document.getElementById(
