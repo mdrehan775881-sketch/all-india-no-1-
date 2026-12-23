@@ -379,11 +379,7 @@
       document.getElementById("statusBox").textContent = `Joda gaya: ${name}`;
     });
 
-    document.getElementById("resetCustomBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      renderCatalog();
-      document.getElementById("statusBox").textContent = "Custom items reset ho gaye.";
-    });
+    
 
     document.getElementById("fallbackWaBtn").addEventListener("click", openAddWorkFallback);
     document.getElementById("closeModalBtn").addEventListener("click", closeOrderModal);
