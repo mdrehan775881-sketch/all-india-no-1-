@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b192c" />
+  <title>ALL INDIA NO 1</title>
+  <style>
+    :root {
+      --navy: #0b192c;
+      --blue: #1d4ed8;
+      --blue-dark: #1e40af;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 98px; touch-action: manipulation; }
+
+    header {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 22px 16px;
+    }
+    header h1 { font-size: 26px; letter-spacing: 1px; margin-bottom: 6px; }
+    header p { font-size: 13px; color: #cbd5e1; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+    button, a.btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(29, 78, 216, 0.2);
+    }
+    button:active, a.btn-link:active { transform: scale(0.98); }
+
+    .btn-blue { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn-blue.active { background: var(--blue-dark); box-shadow: 0 0 0 3px rgba(29,78,216,0.22); }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-full { width: 100%; margin-bottom: 10px; }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); border-color: #fecaca; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 8px; }
+
+    .status-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .status-text { font-size: 13px; color: var(--muted); word-break: break-word; }
+    .status-bar button { padding: 9px 12px; font-size: 13px; white-space: nowrap; }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--blue); }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 { font-size: 19px; margin-right: auto; }
+    .section-head button { padding: 8px 12px; font-size: 13px; }
+
+    .cards { display: grid; gap: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .card h3 { font-size: 15px; margin-bottom: 3px; }
+    .card p { font-size: 13px; color: var(--muted); }
+    .card .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card .actions button { padding: 8px 10px; font-size: 12px; }
+
+    .fab-help {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+      z-index: 20;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 520px;
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .modal h3 { margin-bottom: 12px; font-size: 18px; }
+    .modal h4 { margin: 14px 0 8px; font-size: 15px; color: var(--navy); border-top: 1px solid var(--border); padding-top: 12px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+    .pill { display: inline-block; background: #eef2ff; color: var(--blue-dark); padding: 4px 10px; border-radius: 999px; font-size: 12px; margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-left: 6px; }
+    .badge-paid { background: #dcfce7; color: #166534; }
+    .badge-pending { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-failed, .badge-refunded { background: var(--danger-bg); color: var(--danger-text); }
+
+    .pay-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+    }
+    .pay-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .pay-item-meta { font-size: 12px; color: var(--muted); margin-bottom: 8px; word-break: break-word; }
+    .pay-item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .ps-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .ps-box p { font-size: 13px; color: #166534; line-height: 1.5; margin-bottom: 8px; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none;
+      z-index: 80;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="brandTitle">ALL INDIA NO 1</h1>
+    <p id="brandTagline">हर काम का एक समाधान, हर व्यक्ति को रोजगार। (Commission-based model — fixed salary nahi)</p>
+  </header>
+
+  <main class="container">
+    <div class="grid-2" id="tabsGrid">
+      <button type="button" id="tab-rozgar" class="btn-blue active" data-action="tab" data-tab="rozgar">1. Rozgar (20 Kaam)</button>
+      <button type="button" id="tab-ride" data-action="tab" data-tab="ride">2. Ride &amp; Travel</button>
+      <button type="button" id="tab-bazaar" data-action="tab" data-tab="bazaar">3. Online Bazaar</button>
+      <button type="button" id="tab-delivery" data-action="tab" data-tab="delivery">4. Fast Delivery Hub</button>
+    </div>
+
+    <button type="button" class="btn-green btn-full" data-action="open-add">+ Naya Kaam Jorein</button>
+
+    <div class="grid-2">
+      <button type="button" class="btn-blue" data-action="open-launch">Launch</button>
+      <button type="button" class="btn-green" data-action="open-join">Kaam ke liye jure</button>
+    </div>
+
+    <div class="grid-2">
+      <button type="button" data-action="open-payment">Payment</button>
+      <button type="button" data-action="open-sheet">Sheet Connect</button>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusText" class="status-text">Ready — Default data loaded</span>
+      <button type="button" data-action="open-launch">Company Setup</button>
+    </div>
+
+    <input id="searchInput" class="search-box" type="text" placeholder="Is tab mein kaam ya service khojein..." />
+
+    <div class="section-head">
+      <h2 id="sectionTitle">1. Rozgar — 20 Kaam</h2>
+      <button type="button" data-action="export-json">Export JSON</button>
+      <button type="button" class="btn-danger" data-action="reset-data">Custom Reset</button>
+    </div>
+
+    <div id="cards" class="cards"></div>
+  </main>
+
+  <button type="button" class="fab-help" data-action="open-help">Help / Support</button>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div id="modalContent" class="modal"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'all_india_no1_company_v8';
+
+      var ROZGAR_NAMES = [
+        'इलेक्ट्रिशियन', 'प्लंबर', 'घर की सफाई', 'AC रिपेयर', 'फ्रिज रिपेयर',
+        'वॉशिंग मशीन रिपेयर', 'पेंटर', 'कारपेंटर', 'वेल्डर', 'राजमिस्त्री',
+        'मजदूर', 'ड्राइवर', 'कुक', 'डिलीवरी बॉय', 'सिक्योरिटी गार्ड',
+        'घरेलू कामगार', 'ब्यूटीशियन', 'मोबाइल रिपेयर', 'कंप्यूटर रिपेयर', 'गार्डनिंग करने वाले'
+      ];
+
+      var TAB_META = {
+        rozgar: '1. Rozgar — 20 Kaam',
+        ride: '2. Ride & Travel',
+        bazaar: '3. Online Bazaar',
+        delivery: '4. Fast Delivery Hub'
+      };
+
+      var STATUS_LABELS = {
+        paid: 'Paid',
+        pending: 'Pending',
+        failed: 'Failed',
+        refunded: 'Refunded'
+      };
+
+      function createDefaultData() {
+        return {
+          company: {
+            name: 'ALL INDIA NO 1',
+            tagline: 'हर काम का एक समाधान, हर व्यक्ति को रोजगार। (Commission-based model — fixed salary nahi)',
+            whatsapp: '',
+            upiId: '',
+            defaultFee: '99',
+            city: 'Pan India',
+            playStoreUrl: '',
+            launched: false,
+            launchedAt: ''
+          },
+          rozgar: ROZGAR_NAMES.map(function (name, i) {
+            return { id: 'r' + (i + 1), title: name, meta: 'Commission-based task • Local service', fee: '99' };
+          }),
+          ride: [
+            { id: 'rd1', title: 'Auto / E-Rickshaw Booking', meta: 'Local city fare • Driver registration open', fee: '49' },
+            { id: 'rd2', title: 'Cab / Outstation Ride', meta: 'Per-trip commission model', fee: '199' }
+          ],
+          bazaar: [
+            { id: 'b1', title: 'Local Kirana & Essentials', meta: 'Seller listing active • Direct order', fee: '0' },
+            { id: 'b2', title: 'Electronics & Accessories', meta: 'Verified local vendors', fee: '0' }
+          ],
+          delivery: [
+            { id: 'd1', title: 'Same-Day Parcel Pickup', meta: 'Task-based delivery partner', fee: '59' },
+            { id: 'd2', title: 'Food & Medicine Drop', meta: 'Fast local routing', fee: '39' }
+          ],
+          bookings: [],
+          payments: [],
+          workers: [],
+          sheetUrl: ''
+        };
+      }
+
+      var state = loadState();
+      var currentTab = 'rozgar';
+      var toastTimer = null;
+
+      window.addEventListener('error', function (e) {
+        setStatus('Error: ' + (e.message || 'Script error'));
+      });
+
+      function loadState() {
+        var def = createDefaultData();
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return def;
+          var parsed = JSON.parse(raw);
+          var payments = Array.isArray(parsed && parsed.payments) ? parsed.payments.map(function (p, idx) {
+            return {
+              id: p.id || ('p_' + idx + '_' + Date.now()),
+              type: 'payment',
+              upi: p.upi || '',
+              amount: String(p.amount || '0'),
+              note: p.note || 'Service Booking',
+              status: STATUS_LABELS[p.status] ? p.status : 'pending',
+              date: p.date || new Date().toISOString()
+            };
+          }) : [];
+          return {
+            company: Object.assign({}, def.company, parsed && parsed.company ? parsed.company : {}),
+            rozgar: Array.isArray(parsed && parsed.rozgar) ? parsed.rozgar : def.rozgar,
+            ride: Array.isArray(parsed && parsed.ride) ? parsed.ride : def.ride,
+            bazaar: Array.isArray(parsed && parsed.bazaar) ? parsed.bazaar : def.bazaar,
+            delivery: Array.isArray(parsed && parsed.delivery) ? parsed.delivery : def.delivery,
+            bookings: Array.isArray(parsed && parsed.bookings) ? parsed.bookings : [],
+            payments: payments,
+            workers: Array.isArray(parsed && parsed.workers) ? parsed.workers : [],
+            sheetUrl: (parsed && parsed.sheetUrl) || ''
+          };
+        } catch (err) {
+          return def;
+        }
+      }
+
+      function saveState(msg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+        applyCompanyHeader();
+        if (msg) setStatus(msg);
+        render();
+      }
+
+      function applyCompanyHeader() {
+        document.getElementById('brandTitle').textContent = state.company.name || 'ALL INDIA NO 1';
+        document.getElementById('brandTagline').textContent = state.company.tagline || '';
+        document.title = state.company.name || 'ALL INDIA NO 1';
+      }
+
+      function setStatus(text) {
+        var el = document.getElementById('statusText');
+        if (el) el.textContent = text;
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+        });
+      }
+
+      function shareToPeople(extra) {
+        var name = state.company.name || 'ALL INDIA NO 1';
+        var line = extra ? extra + ' — ' : '';
+        var link = state.company.playStoreUrl || window.location.href;
+        var text = line + name + ' company launch ho gayi hai. Kaam, booking aur registration yahan karein: ' + link;
+        if (navigator.share) {
+          navigator.share({ title: name, text: text, url: link }).catch(function () {});
+        } else {
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+        }
+      }
+
+      function buildUpiUrl(upiId, amount, note) {
+        var upi = (upiId || '').trim();
+        var payee = encodeURIComponent(state.company.name || 'ALL INDIA NO 1');
+        var amt = encodeURIComponent(String(amount || state.company.defaultFee || '99'));
+        var tn = encodeURIComponent(note || 'Service Booking');
+        if (!upi) return '';
+        return 'upi://pay?pa=' + encodeURIComponent(upi) + '&pn=' + payee + '&am=' + amt + '&cu=INR&tn=' + tn;
+      }
+
+      function switchTab(tab) {
+        if (!TAB_META[tab]) return;
+        currentTab = tab;
+        var btns = document.querySelectorAll('#tabsGrid button');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.remove('active');
+          btns[i].classList.remove('btn-blue');
+        }
+        var activeBtn = document.getElementById('tab-' + tab);
+        if (activeBtn) activeBtn.classList.add('btn-blue', 'active');
+        document.getElementById('sectionTitle').textContent = TAB_META[tab];
+        render();
+      }
+
+      function render() {
+        var q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        var list = (state[currentTab] || []).filter(function (item) {
+          return item.title.toLowerCase().indexOf(q) !== -1 || item.meta.toLowerCase().indexOf(q) !== -1;
+        });
+
+        var container = document.getElementById('cards');
+        if (!list.length) {
+          container.innerHTML = '<div class="card"><p>Is tab mein koi item nahi mila.</p></div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (item) {
+          var feeText = item.fee && Number(item.fee) > 0 ? ' • ₹' + item.fee : '';
+          return (
+            '<div class="card">' +
+              '<div>' +
+                '<h3>' + escapeHtml(item.title) + '</h3>' +
+                '<p>' + escapeHtml(item.meta + feeText) + '</p>' +
+              '</div>' +
+              '<div class="actions">' +
+                '<button type="button" class="btn-blue" data-action="book-item" data-id="' + escapeHtml(item.id) + '">Book</button>' +
+                '<button type="button" class="btn-green" data-action="pay-item" data-id="' + escapeHtml(item.id) + '">Pay</button>' +
+                '<button type="button" class="btn-danger" data-action="delete-item" data-id="' + escapeHtml(item.id) + '">Delete</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openModal(html) {
+        document.getElementById('modalContent').innerHTML = html;
+        document.getElementById('modalBackdrop').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modalBackdrop').classList.remove('open');
+      }
+
+      function syncToSheet(payload) {
+        if (!state.sheetUrl) return;
+        fetch(state.sheetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.assign({ company: state.company.name }, payload))
+        }).catch(function () {});
+      }
+
+      function openLaunchModal() {
+        var c = state.company;
+        var url = window.location.href;
+        openModal(
+          '<h3>Launch &amp; Play Store</h3>' +
+          '<span class="pill">' + (c.launched ? 'LIVE / LAUNCHED' : 'READY TO LAUNCH') + '</span>' +
+          '<div class="field"><label>Company Name</label><input id="cName" value="' + escapeHtml(c.name) + '" /></div>' +
+          '<div class="field"><label>Tagline</label><input id="cTag" value="' + escapeHtml(c.tagline) + '" /></div>' +
+          '<div class="field"><label>Company WhatsApp (10-digit)</label><input id="cWa" type="tel" value="' + escapeHtml(c.whatsapp) + '" placeholder="e.g. 9876543210" /></div>' +
+          '<div class="field"><label>Area / Coverage</label><input id="cCity" value="' + escapeHtml(c.city) + '" /></div>' +
+          '<div class="field"><label>Public Website Link</label><input id="launchUrl" value="' + escapeHtml(url) + '" readonly /></div>' +
+          '<div class="field"><label>Play Store App Link (baad mein dalein)</label><input id="cPlayUrl" value="' + escapeHtml(c.playStoreUrl || '') + '" placeholder="https://play.google.com/store/apps/details?id=..." /></div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" data-action="share-direct">Sidhe Logon Ko Bhejein</button>' +
+            '<button type="button" data-action="copy-url">Copy Link</button>' +
+            '<button type="button" class="btn-green" data-action="activate-launch">Save &amp; Launch</button>' +
+            '<button type="button" data-action="close-modal">Close</button>' +
+          '</div>' +
+          '<div class="ps-box">' +
+            '<p><strong>Play Store par app daalne ke steps:</strong><br/>1. Is website link ko <b>PWABuilder</b> par daal kar Android App (.aab) banayein.<br/>2. <b>Google Play Console</b> par account banakar .aab file upload karein.</p>' +
+            '<div class="pay-item-actions">' +
+              '<a class="btn-link btn-sm btn-blue" href="https://www.pwabuilder.com/" target="_blank">PWABuilder Kholein</a>' +
+              '<a class="btn-link btn-sm btn-green" href="https://play.google.com/console/" target="_blank">Play Console Kholein</a>' +
+              (c.playStoreUrl ? '<a class="btn-link btn-sm" href="' + escapeHtml(
