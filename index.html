@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#0b192c"/>
+<title>ALL INDIA NO 1</title>
+<style>
+:root{--nv:#0b192c;--bl:#1d4ed8;--bd:#1e40af;--gr:#16a34a;--bg:#f4f6fa;--tx:#0f172a;--mu:#64748b;--br:#e2e8f0;--db:#fee2e2;--dt:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--tx);padding-bottom:118px}
+header{background:var(--nv);color:#fff;text-align:center;padding:20px 14px}
+header h1{font-size:24px;margin-bottom:5px}header p{font-size:12px;color:#cbd5e1}
+.c{max-width:720px;margin:0 auto;padding:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+button,a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--br);background:#fff;color:var(--tx);padding:12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bb{background:var(--bl);color:#fff;border-color:var(--bl)}
+.bb.act{background:var(--bd);box-shadow:0 0 0 3px rgba(29,78,216,.2)}
+.bg{background:var(--gr);color:#fff;border-color:var(--gr)}
+.bd{background:var(--db);color:var(--dt);border-color:#fecaca}
+.bf{width:100%;margin-bottom:8px}.bs{padding:6px 9px;font-size:12px;border-radius:7px}
+.sb{background:#fff;border:1px solid var(--br);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--mu)}
+.sr{width:100%;padding:12px;border:1px solid var(--br);border-radius:10px;font-size:14px;margin-bottom:12px;background:#fff}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}.sh h2{font-size:17px;margin-right:auto}
+.cd{background:#fff;border:1px solid var(--br);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.cd h3{font-size:14px;margin-bottom:2px}.cd p{font-size:12px;color:var(--mu)}
+.ac{display:flex;flex-wrap:wrap;gap:5px}
+.fh{position:fixed;right:14px;bottom:14px;background:var(--gr);color:#fff;border:none;border-radius:99px;padding:12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:20}
+.mb{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.mb.op{display:flex}
+.md{background:#fff;border-radius:12px;width:100%;max-width:520px;padding:16px;max-height:86vh;overflow-y:auto}
+.md h3{margin-bottom:10px;font-size:17px}.md h4{margin:12px 0 6px;font-size:14px;border-top:1px solid var(--br);padding-top:10px}
+.fd{margin-bottom:8px}.fd label{display:block;font-size:12px;color:var(--mu);margin-bottom:3px}
+.fd input,.fd select{width:100%;padding:9px;border:1px solid var(--br);border-radius:8px;font-size:14px}
+.ma{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-top:10px}
+.pi{border:1px solid var(--br);border-radius:8px;padding:9px;margin-bottom:6px;background:#f8fafc;font-size:12px}
+.ps{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px;margin-bottom:10px;font-size:12px;color:#166534;line-height:1.45}
+.to{position:fixed;left:50%;bottom:74px;transform:translateX(-50%);background:var(--nv);color:#fff;padding:8px 14px;border-radius:8px;font-size:12px;display:none;z-index:80}
+.to.sh{display:block}
+</style>
+</head>
+<body>
+<header><h1 id="bt">ALL INDIA NO 1</h1><p id="bg">हर काम का एक समाधान, हर व्यक्ति को रोजगार।</p></header>
+<main class="c">
+<div class="g2" id="tg">
+<button id="t-rozgar" class="bb act" type="button" data-a="tab" data-t="rozgar">1. Rozgar (20 Kaam)</button>
+<button id="t-ride" type="button" data-a="tab" data-t="ride">2. Ride &amp; Travel</button>
+<button id="t-bazaar" type="button" data-a="tab" data-t="bazaar">3. Online Bazaar</button>
+<button id="t-delivery" type="button" data-a="tab" data-t="delivery">4. Fast Delivery Hub</button>
+</div>
+<button class="bg bf" type="button" data-a="add">+ Naya Kaam / Product Jorein</button>
+<div class="g2">
+<button class="bb" type="button" data-a="launch">Launch &amp; Play Store</button>
+<button class="bg" type="button" data-a="join">Kaam / Seller ke liye jure</button>
+</div>
+<div class="g2">
+<button type="button" data-a="pay">Payment &amp; Commission</button>
+<button type="button" data-a="sheet">Sheet Connect</button>
+</div>
+<div class="sb"><span id="st">Ready • Fixed Commission Mode</span><button class="bs" type="button" data-a="cart">Cart (<span id="cc">0</span>)</button></div>
+<input id="sq" class="sr" placeholder="Is tab mein kaam, ride, product ya service khojein..."/>
+<div class="sh"><h2 id="sh">1. Rozgar — 20 Kaam</h2><button class="bs" type="button" data-a="exp">Export JSON</button><button class="bs bd" type="button" data-a="rst">Reset</button></div>
+<div id="cl"></div>
+</main>
+<button class="fh" type="button" data-a="hlp">Help</button>
+<div id="mb" class="mb"><div id="mc" class="md"></div></div>
+<div id="to" class="to"></div>
+<script>
+window.onerror=function(msg){
+  var el=document.getElementById('st');
+  if(el)el.textContent='Error: '+msg;
+};
+(function(){
+var K='ain1_v20_stable',
+R=['इलेक्ट्रिशियन','प्लंबर','घर की सफाई','AC रिपेयर','फ्रिज रिपेयर','वॉशिंग मशीन रिपेयर','पेंटर','कारपेंटर','वेल्डर','राजमिस्त्री','मजदूर','ड्राइवर','कुक','डिलीवरी बॉय','सिक्योरिटी गार्ड','घरेलू कामगार','ब्यूटीशियन','मोबाइल रिपेयर','कंप्यूटर रिपेयर','गार्डनिंग करने वाले'],
+M={rozgar:'1. Rozgar — 20 Kaam',ride:'2. Ride & Travel',bazaar:'3. Online Bazaar',delivery:'4. Fast Delivery Hub'},
+SL={paid:'Paid',pending:'Pending',failed:'Failed',refunded:'Refunded'},
+RL_LABEL={rozgar:'Rozgar Karamchari',ride:'Ride Wala',bazaar:'Bazaar / Kirana Seller',kirana:'Kirana / Bazaar Wala',delivery:'Delivery Wala'},
+$=function(i){return document.getElementById(i)},
+E=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
+
+function D(){
+  return{
+    co:{n:'ALL INDIA NO 1',tg:'हर काम का एक समाधान, हर व्यक्ति को रोजगार।',wa:'',upi:'',fee:'99',ct:'Pan India',ps:''},
+    fixed:{rozgar:'30',ride:'25',bazaar:'15',delivery:'20'},
+    rozgar:R.map(function(n,i){return{id:'r'+i,t:n,m:'Commission-based • Fixed ₹30/task',f:'99',fx:'30'}}),
+    ride:[
+      {id:'rd1',t:'Bike / Commute',m:'Fixed ₹15/ride',f:'79',fx:'15'},
+      {id:'rd2',t:'Auto / E-Rickshaw',m:'Driver registration open • Fixed ₹25/ride',f:'149',fx:'25'},
+      {id:'rd3',t:'Cab / Outstation',m:'Per-trip fixed fee • Fixed ₹40/ride',f:'399',fx:'40'},
+      {id:'rd4',t:'Outstation / Rental',m:'Fixed ₹99/trip',f:'1499',fx:'99'}
+    ],
+    bazaar:[
+      {id:'b1',t:'Local Kirana Combo',m:'Direct order • Fixed ₹15/order',f:'299',fx:'15'},
+      {id:'b2',t:'Electronics & Accessories',m:'Verified vendors • Fixed ₹20/order',f:'599',fx:'20'},
+      {id:'b3',t:'Fashion & Kurti Set',m:'Reseller ready • Fixed ₹20/order',f:'599',fx:'20'},
+      {id:'b4',t:'Home & Kitchen Utility',m:'Verified seller • Fixed ₹25/order',f:'799',fx:'25'}
+    ],
+    delivery:[
+      {id:'d1',t:'Parcel Pickup & Drop',m:'Same-day • Fixed ₹20/order',f:'99',fx:'20'},
+      {id:'d2',t:'Food & Medicine Express',m:'Fast drop • Fixed ₹15/order',f:'69',fx:'15'},
+      {id:'d3',t:'Bulk / Kirana Delivery',m:'Local route • Fixed ₹35/order',f:'199',fx:'35'}
+    ],
+    bk:[],py:[],wk:[],cart:[],sh:''
+  };
+}
+
+function ld(){
+  var d=D();
+  try{
+    var raw=localStorage.getItem(K);
+    if(!raw)return d;
+    var x=JSON.parse(raw);
+    if(!x||typeof x!=='object')return d;
+    var m=Object.assign({},d,x,{
+      co:Object.assign({},d.co,x.co&&typeof x.co==='object'?x.co:{}),
+      fixed:Object.assign({},d.fixed,x.fixed&&typeof x.fixed==='object'?x.fixed:{})
+    });
+    ['rozgar','ride','bazaar','delivery'].forEach(function(k){
+      if(!Array.isArray(m[k])||!m[k].length)m[k]=d[k];
+    });
+    ['bk','py','wk','cart'].forEach(function(k){if(!Array.isArray(m[k]))m[k]=[]});
+    return m;
+  }catch(e){return d}
+}
+
+var S=ld(),T='rozgar',tt;
+
+function sv(m){
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  if($('bt'))$('bt').textContent=S.co.n||'ALL INDIA NO 1';
+  if($('bg'))$('bg').textContent=S.co.tg||'हर काम का एक समाधान, हर व्यक्ति को रोजगार।';
+  if($('cc'))$('cc').textContent=S.cart.length;
+  if(m&&$('st'))$('st').textContent=m;
+  rn();
+}
+function ts(m){var t=$('to');if(!t)return;t.textContent=m;t.classList.add('sh');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('sh')},2200)}
+function op(h){$('mc').innerHTML=h;$('mb').classList.add('op')}
+function cl(){$('mb').classList.remove('op')}
+function sy(p){if(S.sh)fetch(S.sh,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).catch(function(){})}
+function upi(u,a,n){return u?'upi://pay?pa='+encodeURIComponent(u)+'&pn='+encodeURIComponent(S.co.n)+'&am='+encodeURIComponent(a||'99')+'&cu=INR&tn='+encodeURIComponent(n||'Booking'):''}
+function sw(t){
+  if(!M[t])return;
+  T=t;
+  document.querySelectorAll('#tg button').forEach(function(b){b.classList.remove('bb','act')});
+  var tb=$('t-'+t);if(tb)tb.classList.add('bb','act');
+  if($('sh'))$('sh').textContent=M[t];
+  rn();
+}
+function calcComm(mode,val,amt){
+  var a=Math.max(0,+amt||0),v=Math.max(0,+val||0);
+  if(mode==='fixed')return Math.min(a,Math.round(v));
+  return Math.round(a*Math.min(100,v)/100);
+}
+function rn(){
+  var q=(($('sq')&&$('sq').value)||'').toLowerCase();
+  var list=Array.isArray(S[T])?S[T]:D()[T];
+  var l=list.filter(function(i){return String(i.t||'').toLowerCase().indexOf(q)>-1||String(i.m||'').toLowerCase().indexOf(q)>-1});
+  $('cl').innerHTML=l.length?l.map(function(i){
+    var fx=i.fx||S.fixed[T]||'20';
+    var feeText=(+i.f>0?'₹'+E(i.f)+' • ':'');
+    return'<div class="cd"><div><h3>'+E(i.t)+'</h3><p>'+E(i.m)+' • '+feeText+'Fixed Comm: ₹'+E(fx)+'</p></div><div class="ac"><button class="bs bb" type="button" data-a="bk" data-id="'+E(i.id)+'">Book</button><button class="bs" type="button" data-a="atc" data-id="'+E(i.id)+'">+Cart</button><button class="bs bg" type="button" data-a="pi" data-id="'+E(i.id)+'">Pay</button><button class="bs bd" type="button" data-a="dl" data-id="'+E(i.id)+'">Del</button></div></div>';
+  }).join(''):'<div class="cd"><p>Koi item nahi mila.</p></div>';
+}
+function updateLiveComm(){
+  var md=$('pmd'),cv=$('pcm'),av=$('pa'),pv=$('cprev');
+  if(!md||!cv||!av||!pv)return;
+  var c=calcComm(md.value,cv.value,av.value);
+  var provider=Math.max(0,(+av.value||0)-c);
+  pv.textContent='Company Commission: ₹'+c+' | Provider / Rider Hissa: ₹'+provider;
+}
+function opP(opts){
+  opts=opts||{};
+  var e=opts.editId?S.py.find(function(x){return x.id===opts.editId}):null;
+  var rl=opts.role||(e?e.rl:T);
+  var md=opts.mode||(e?(e.md||'fixed'):'fixed');
+  var cm=opts.comm!=null?opts.comm:(e?e.cm:(S.fixed[rl]||'25'));
+  var u=opts.upi!=null?opts.upi:(e?e.u:S.co.upi);
+  var a=opts.amount!=null?opts.amount:(e?e.a:(opts.fee||S.co.fee));
+  var nt=opts.note!=null?opts.note:(e?e.n:(opts.title||'Booking'));
+  var st=opts.status||(e?e.s:'pending');
+  var eid=e?e.id:(opts.keepId||'');
+  var ul=upi(u,a,nt);
+  var pl=S.py.length?S.py.slice().reverse().map(function(p){
+    var pMode=p.md||'fixed';
+    var cAmt=calcComm(pMode,p.cm,p.a);
+    var modeTxt=pMode==='pct'?E(p.cm)+'%':'Fixed ₹'+E(p.cm);
+    return'<div class="pi"><b>₹'+E(p.a)+' — '+E(p.n)+'</b> ('+(SL[p.s]||'Pending')+')<br/>Role: '+E(RL_LABEL[p.rl]||p.rl||'rozgar')+' • Mode: '+modeTxt+' • Comm: ₹'+cAmt+' • UPI: '+E(p.u||'-')+'<div class="ac" style="margin-top:6px"><button class="bs bb" type="button" data-a="pe" data-id="'+E(p.id)+'">Edit</button><button class="bs bg" type="button" data-a="ps" data-id="'+E(p.id)+'" data-s="paid">Paid</button><button class="bs" type="button" data-a="ps" data-id="'+E(p.id)+'" data-s="pending">Pending</button><button class="bs bd" type="button" data-a="pd" data-id="'+E(p.id)+'">Del</button></div></div>';
+  }).join(''):'<p style="font-size:12px;color:#64748b">Koi payment nahi.</p>';
+  op('<h3>'+(eid?'Payment Sahi Karein':'Payment &amp; Fixed Commission')+'</h3>'+
+    '<div class="ps"><b>Rule:</b> Rozgar, Ride, Bazaar/Kirana aur Delivery wale apne hisab se rate select karenge. Company fixed salary nahi degi — fixed ₹ (default) ya % commission legi. UPI optional hai.</div>'+
+    '<input id="pid" type="hidden" value="'+E(eid)+'"/>'+
+    '<div class="fd"><label>Kaam / Role</label><select id="prl"><option value="rozgar"'+(rl=='rozgar'?' selected':'')+'>Rozgar Karamchari</option><option value="ride"'+(rl=='ride'?' selected':'')+'>Ride Wala</option><option value="bazaar"'+(rl=='bazaar'||rl=='kirana'?' selected':'')+'>Bazaar / Kirana Seller</option><option value="delivery"'+(rl=='delivery'?' selected':'')+'>Delivery Wala</option></select></div>'+
+    '<div class="fd"><label>Commission Type</label><select id="pmd"><option value="fixed"'+(md=='fixed'?' selected':'')+'>Fixed ₹ (Tay Commission)</option><option value="pct"'+(md=='pct'?' selected':'')+'>Percentage % (0-100)</option></select></div>'+
+    '<div class="fd"><label>Commission Value (₹ ya %)</label><input id="pcm" type="number" min="0" max="10000" value="'+E(cm)+'"/></div>'+
+    '<div class="fd"><label>UPI ID (Optional)</label><input id="pu" value="'+E(u)+'" placeholder="optional"/></div>'+
+    '<div class="fd"><label>Amount (₹)</label><input id="pa" type="number" value="'+E(a)+'"/></div>'+
+    '<div class="ps" id="cprev"></div>'+
+    '<div class="fd"><label>Note</label><input id="pn" value="'+E(nt)+'"/></div>'+
+    '<div class="fd"><label>Status</label><select id="ps"><option value="pending"'+(st=='pending'?' selected':'')+'>Pending</option><option value="paid"'+(st=='paid'?' selected':'')+'>Paid</option><option value="failed"'+(st=='failed'?' selected':'')+'>Failed</option><option value="refunded"'+(st=='refunded'?' selected':'')+'>Refunded</option></select></div>'+
+    '<div class="ma">'+(ul?'<a class="btn bs bg" href="'+E(ul)+'">UPI App Kholein</a>':'')+'<button class="bs bb" type="button" data-a="upis">UPI Save</button><button class="bs bg" type="button" data-a="psv">'+(eid?'Update':'Save')+'</button><button class="bs" type="button" data-a="cl">Close</button></div>'+
+    '<h4>Records ('+S.py.length+')</h4>'+pl);
+  updateLiveComm();
+  ['pmd','pcm','pa'].forEach(function(id){var el=$(id);if(!el)return;el.addEventListener('input',updateLiveComm);el.addEventListener('change',updateLiveComm);});
+}
+function renderCartModal(){
+  var tot=S.cart.reduce(function(s,x){return s+(+x.f||0)},0),ctot=S.cart.reduce(function(s,x){return s+(+x.fx||0)},0);
+  var rows=S.cart.length?S.cart.map(function(x,i){return'<div class="pi"><b>'+E(x.t)+'</b> — ₹'+E(x.f)+' (Fixed Comm: ₹'+E(x.fx)+') <button class="bs bd" style="float:right" type="button" data-a="rmc" data-i="'+i+'">X</button></div>'}).join(''):'<p style="font-size:12px;color:#64748b">Cart khali hai.</p>';
+  op('<h3>Cart &amp; Order</h3>'+rows+'<div class="ps">Total: ₹'+tot+' • Total Fixed Comm: ₹'+ctot+'</div><div class="ma"><button class="bs bg" type="button" data-a="co">Order Confirm</button><button class="bs" type="button" data-a="cl">Close</button></div>');
+}
+
+function handleAction(b){
+  var a=b.dataset.a,id=b.dataset.id;
+  if(a==='tab')return sw(b.dataset.t);
+  if(a==='cl')return cl();
+  if(a==='launch')return op('<h3>Launch &amp; Play Store</h3><div class="fd"><label>Company Name</label><input id="cn" value="'+E(S.co.n)+'"/></div><div class="fd"><label>Tagline</label><input id="ct" value="'+E(S.co.tg)+'"/></div><div class="fd"><label>WhatsApp</label><input id="cw" value="'+E(S.co.wa)+'"/></div><div class="fd"><label>Play Store Link</label><input id="cp" value="'+E(S.co.ps)+'" placeholder="https://play.google.com/..."/></div><div class="fd"><label>Default Fixed ₹ — Rozgar / Ride / Bazaar / Delivery</label><div class="g2"><input id="fxr" type="number" value="'+E(S.fixed.rozgar)+'" placeholder="Rozgar"/><input id="fxd" type="number" value="'+E(S.fixed.ride)+'" placeholder="Ride"/><input id="fxb" type="number" value="'+E(S.fixed.bazaar)+'" placeholder="Bazaar"/><input id="fxl" type="number" value="'+E(S.fixed.delivery)+'" placeholder="Delivery"/></div></div><div class="ma"><button class="bs" type="button" data-a="shr">Share</button><button class="bs bg" type="button" data-a="lsv">Save</button><button class="bs" type="button" data-a="cl">Close</button></div><div class="ps"><b>Play Store launch:</b><br/>1. PWABuilder se link ka .aab banayein.<br/>2. Play Console par upload karein.<div class="ac" style="margin-top:6px"><a class="btn bs bb" href="https://www.pwabuilder.com/" target="_blank" rel="noopener">PWABuilder</a><a class="btn bs bg" href="https://play.google.com/console/" target="_blank" rel="noopener">Play Console</a></div></div>');
+  if(a==='lsv'){S.co.n=$('cn').value||S.co.n;S.co.tg=$('ct').value||S.co.tg;S.co.wa=$('cw').value;S.co.ps=$('cp').value;S.fixed.rozgar=$('fxr').value||'30';S.fixed.ride=$('fxd').value||'25';S.fixed.bazaar=$('fxb').value||'15';S.fixed.delivery=$('fxl').value||'20';cl();sv('Saved: '+S.co.n);ts('Save ho gaya');return}
+  if(a==='shr'){var lk=S.co.ps||location.href,tx=S.co.n+' app/site: '+lk;if(navigator.share)navigator.share({title:S.co.n,text:tx,url:lk}).catch(function(){});else window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank');return}
+  if(a==='pay')return opP({title:'Service Booking',fee:S.co.fee,role:T,comm:S.fixed[T]});
+  if(a==='pi'){var it=S[T].find(function(x){return x.id===id});return it&&opP({title:it.t,fee:it.f||S.co.fee,role:T,comm:it.fx||S.fixed[T]})}
+  if(a==='upis'){var nu=$('pu').value.trim(),na=$('pa').value||'99';S.co.upi=nu;S.co.fee=na;sv('UPI saved');opP({keepId:$('pid').value,role:$('prl').value,mode:$('pmd').value,comm:$('pcm').value,upi:nu,amount:na,note:$('pn').value,status:$('ps').value});return ts('UPI Save')}
+  if(a==='psv'){var eid=$('pid').value,rc={id:eid||'p'+Date.now(),rl:$('prl').value,md:$('pmd').value,cm:$('pcm').value||'0',u:$('pu').value.trim(),a:$('pa').value||'0',n:$('pn').value||'Booking',s:$('ps').value};if(rc.u)S.co.upi=rc.u;if(eid){var ix=S.py.findIndex(function(x){return x.id===eid});if(ix>-1)S.py[ix]=rc}else S.py.push(rc);var cAmt=calcComm(rc.md,rc.cm,rc.a);sv('Comm: ₹'+cAmt);sy(Object.assign({type:'payment',comm:cAmt},rc));opP({role:rc.rl,mode:rc.md,comm:rc.cm,amount:rc.a,note:rc.n,status:rc.s});return ts('Payment Saved')}
+  if(a==='pe')return opP({editId:id});
+  if(a==='ps'){var p=S.py.find(function(x){return x.id===id});if(p){p.s=b.dataset.s;sv('Status: '+SL[p.s]);opP({editId:id})}return}
+  if(a==='pd'){S.py=S.py.filter(function(x){return x.id!==id});sv('Deleted');opP();return}
+  if(a==='atc'){var ci=S[T].find(function(x){return x.id===id});if(ci){S.cart.push({id:ci.id,t:ci.t,f:+ci.f||0,fx:+(ci.fx||S.fixed[T]||20),tab:T});sv('Cart: '+S.cart.length);ts('Cart mein jura')}return}
+  if(a==='cart')return renderCartModal();
+  if(a==='rmc'){S.cart.splice(+b.dataset.i,1);sv('Cart updated');renderCartModal();return ts('Item hata diya gaya')}
+  if(a==='co'){if(!S.cart.length)return ts('Cart khali hai');var tot=S.cart.reduce(function(s,x){return s+(+x.f||0)},0),ctot=S.cart.reduce(function(s,x){return s+(+x.fx||0)},0);S.bk.push({t:'Cart Order ('+S.cart.length+')',n:'Manual',p:'-',total:tot,comm:ctot});sy({type:'cart_order',items:S.cart,total:tot,comm:ctot});S.cart=[];cl();sv('Order saved (Comm ₹'+ctot+')');return ts('Order Confirmed')}
+  if(a==='add')return op('<h3>+ Naya Kaam / Product</h3><div class="fd"><label>Naam</label><input id="an"/></div><div class="fd"><label>Price / Rate (₹)</label><input id="af" type="number" value="199"/></div><div class="fd"><label>Fixed Commission (₹)</label><input id="afx" type="number" value="'+E(S.fixed[T]||'25')+'"/></div><div class="ma"><button class="bs bg" type="button" data-a="asv">Save</button><button class="bs" type="button" data-a="cl">Close</button></div>');
+  if(a==='asv'){var n=$('an').value.trim();if(!n)return ts('Naam likhein');S
