@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALL INDIA NO 1 v54</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121c31;
+      --muted: #8ea0be;
+      --text: #eef4ff;
+      --accent: #2563eb;
+      --accent2: #16a34a;
+      --warn: #eab308;
+      --danger: #dc2626;
+      --border: #243454;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    h1 { margin: 0; font-size: 20px; }
+    .badge { font-size: 12px; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 9px 12px; border-radius: 10px; font-weight: 600; cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.success { background: var(--accent2); border-color: var(--accent2); color: #fff; }
+    button.warn { background: var(--warn); border-color: var(--warn); color: #111; }
+    button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    button.active { outline: 2px solid #60a5fa; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; font-size: 13px; color: var(--muted); }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+    .tabs button { text-align: center; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b1324; color: var(--text); font-size: 15px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; background: #0b1324; border: 1px solid var(--border); }
+    .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .split .box { background: #0b1324; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .split .val { font-size: 17px; font-weight: 700; margin-top: 4px; }
+    .log-item { border: 1px solid var(--border); background: #0b1324; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 13px; cursor: pointer; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: none; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 640px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; background: #1d2d4e; color: #dbeafe; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <h1>ALL INDIA NO 1 <span class="badge">v54</span></h1>
+        <div class="badge" id="topSummaryLine">R:30% | Ride:30% | B:30% | D:30% | Cap: 0</div>
+      </div>
+      <div class="row">
+        <button onclick="openRCModal()">Price / Comm</button>
+        <button onclick="openOwnerModal()">Owner</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div>Status: <strong id="stStatus">Online</strong></div>
+      <div>Queue: <strong id="stQueue">0</strong></div>
+      <div>Comm: <strong id="stCommMode">30% Auto</strong></div>
+    </div>
+
+    <div class="tabs">
+      <button id="tab-rozgar" class="active" onclick="setModule('rozgar')">Rozgar</button>
+      <button id="tab-ride" onclick="setModule('ride')">Ride</button>
+      <button id="tab-bazaar" onclick="setModule('bazaar')">Bazaar</button>
+      <button id="tab-delivery" onclick="setModule('delivery')">Delivery</button>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <strong id="modTitle">Rozgar (20 Kaam)</strong>
+        <span class="pill" id="modRatePill">Comm: 30%</span>
+      </div>
+
+      <label id="serviceLabel">Kaam / Service Chunein</label>
+      <select id="serviceSelect" onchange="onServiceChange()"></select>
+
+      <div class="chips" id="quickChips"></div>
+
+      <label>Booking / Order Amount (₹)</label>
+      <input type="number" id="amountInput" min="1" value="100" oninput="recalc()" />
+
+      <label>Partner / Customer Note (Optional)</label>
+      <input type="text" id="noteInput" placeholder="e.g. Plumber booking / Auto ride / Kirana" />
+
+      <div class="split">
+        <div class="box">
+          <div class="hint">Company Commission</div>
+          <div class="val" id="outCompany">₹30</div>
+        </div>
+        <div class="box">
+          <div class="hint">Worker / Partner</div>
+          <div class="val" id="outProvider">₹70</div>
+        </div>
+        <div class="box">
+          <div class="hint">Applied %</div>
+          <div class="val" id="outPct">30%</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px;">
+        <button class="warn" onclick="payCommissionUPI()">Company Commission Pay Karein (UPI)</button>
+        <button class="success" onclick="saveRecordAndSync()">Record Save Karein + Sync</button>
+      </div>
+      <div class="hint">UPI deep-link sirf UPI ID se open hota hai; Bank A/C &amp; IFSC receipt aur record ke liye save hota hai.</div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center;">
+        <strong>Saved Records &amp; Settlement Logs</strong>
+        <div class="row">
+          <button onclick="shareReceiptWA()">WA Receipt</button>
+          <button onclick="exportCSV()">DL .CSV</button>
+        </div>
+      </div>
+      <div id="logsList"></div>
+    </div>
+  </div>
+
+  <!-- PRICE & COMMISSION MODAL -->
+  <div class="modal-backdrop" id="rcModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="margin:0; font-size:18px;">Price &amp; Commission Control</h2>
+        <div class="row">
+          <button onclick="toggleCommLock()">Lock</button>
+          <button onclick="closeModal('rcModal')">Close</button>
+        </div>
+      </div>
+
+      <div id="rcAuthBox">
+        <label>Owner PIN daalein (PIN: 7758)</label>
+        <input type="password" id="rcPinInput" placeholder="7758" inputmode="numeric" />
+        <button class="primary" style="width:100%; margin-top:10px;" onclick="unlockRC()">Unlock Control</button>
+        <div class="hint">Agar purana PIN galat bataye to Chrome ke Site controls -&gt; Cookies and site data clear karein.</div>
+      </div>
+
+      <div id="rcPanel" class="hidden">
+        <button id="lockBannerBtn" class="warn" style="width:100%; margin-bottom:10px;" onclick="toggleCommLock()">
+          Commission Lock: ON (Fixed - Tap to Unlock)
+        </button>
+
+        <label>Commission Phase (1-Click)</label>
+        <div class="grid2">
+          <button class="primary" onclick="applyPhase(1)">Phase 1 (Launch)</button>
+          <button onclick="applyPhase(2)">Phase 2 (Growth)</button>
+        </div>
+        <button style="width:100%; margin-top:6px;" onclick="applyPhase(3)">Phase 3 (Target)</button>
+
+        <h3 style="margin:14px 0 6px; font-size:15px;">Manual % Change &amp; Max Cap</h3>
+        <div class="grid2">
+          <div>
+            <label>Rozgar (%)</label>
+            <input type="number" id="pctRozgar" min="0" max="100" value="30" />
+          </div>
+          <div>
+            <label>Ride (%)</label>
+            <input type="number" id="pctRide" min="0" max="100" value="30" />
+          </div>
+          <div>
+            <label>Bazaar (%)</label>
+            <input type="number" id="pctBazaar" min="0" max="100" value="30" />
+          </div>
+          <div>
+            <label>Delivery (%)</label>
+            <input type="number" id="pctDelivery" min="0" max="100" value="30" />
+          </div>
+        </div>
+
+        <label>Max Commission Cap per task (₹, 0 = no cap)</label>
+        <input type="number" id="commCap" min="0" value="0" />
+
+        <button class="primary" style="width:100%; margin-top:12px;" onclick="saveCommissionSettings()">
+          Commission % &amp; Cap Save Karein
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OWNER / ADMIN MODAL -->
+  <div class="modal-backdrop" id="ownerModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 style="margin:0; font-size:18px;">Owner / Admin Panel</h2>
+        <div class="row">
+          <button onclick="lockOwner()">Lock</button>
+          <button onclick="closeModal('ownerModal')">Close</button>
+        </div>
+      </div>
+
+      <div id="ownerAuthBox">
+        <label>Owner PIN daalein (PIN: 7758)</label>
+        <input type="password" id="ownerPinInput" placeholder="7758" inputmode="numeric" />
+        <button class="primary" style="width:100%; margin-top:10px;" onclick="unlockOwner()">Unlock Owner Panel</button>
+      </div>
+
+      <div id="ownerPanel" class="hidden">
+        <label>Company Name</label>
+        <input type="text" id="ownerCompany" value="ALL INDIA NO 1" />
+
+        <label>Company UPI ID (Payment Collection)</label>
+        <input type="text" id="ownerUpi" placeholder="example@upi" />
+
+        <label>Bank Account Number (Record / Receipt Only)</label>
+        <input type="text" id="ownerBankAcc" placeholder="e.g. 123456789012" inputmode="numeric" />
+
+        <label>IFSC Code (Record / Receipt Only)</label>
+        <input type="text" id="ownerBankIfsc" placeholder="e.g. SBIN0001234" style="text-transform:uppercase;" />
+
+        <label>Owner Email</label>
+        <input type="email" id="ownerEmail" placeholder="owner@example.com" />
+
+        <button class="success" style="width:100%; margin-top:12px;" onclick="saveOwnerSettings()">
+          Sab Settings Save Karein
+        </button>
+
+        <div class="row" style="margin-top:12px;">
+          <button onclick="exportBackupJSON()">Export JSON Backup</button>
+          <button onclick="document.getElementById('importFileInput').click()">Import JSON</button>
+          <button class="danger" onclick="clearLogsConfirm()">Clear Logs</button>
+          <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const MASTER_PIN = '7758';
+    const ROZGAR_SERVICES = [
+      'Electrician', 'Plumber', 'Carpenter', 'Painter', 'AC Repair',
+      'Mechanic', 'Driver', 'Cleaner', 'Cook', 'Tailor',
+      'Mason', 'Welder', 'Gardener', 'Security Guard', 'Delivery Helper',
+      'Mobile Repair', 'Salon / Beautician', 'Tutor', 'Event Helper', 'Loader'
+    ];
+    const MOD_SERVICES = {
+      rozgar: ROZGAR_SERVICES,
+      ride: ['Bike Ride', 'Auto Ride', 'Mini Car', 'Sedan Ride', 'Outstation'],
+      bazaar: ['Kirana Order', 'Fruits & Veg', 'Electronics', 'Clothing', 'Local Store'],
+      delivery: ['Parcel Delivery', 'Food Delivery', 'Medicine Drop', 'Document Drop', 'Express Box']
+    };
+
+    let currentMod = 'rozgar';
+    let ownerUnlocked = false;
+
+    function getPin() { return MASTER_PIN; }
+
+    function getCommConfig() {
+      const defaults = { rozgar: 30, ride: 30, bazaar: 30, delivery: 30, cap: 0, locked: true, phase: 1 };
+      try {
+        const saved = JSON.parse(localStorage.getItem('ai1_comm_cfg') || '{}');
+        return {
+          rozgar: Number.isFinite(Number(saved.rozgar)) ? Number(saved.rozgar) : defaults.rozgar,
+          ride: Number.isFinite(Number(saved.ride)) ? Number(saved.ride) : defaults.ride,
+          bazaar: Number.isFinite(Number(saved.bazaar)) ? Number(saved.bazaar) : defaults.bazaar,
+          delivery: Number.isFinite(Number(saved.delivery)) ? Number(saved.delivery) : defaults.delivery,
+          cap: Number.isFinite(Number(saved.cap)) ? Math.max(0, Number(saved.cap)) : defaults.cap,
+          locked: saved.locked !== undefined ? Boolean(saved.locked) : defaults.locked,
+          phase: saved.phase || defaults.phase
+        };
+      } catch (_) { return defaults; }
+    }
+
+    function setCommConfig(cfg) {
+      localStorage.setItem('ai1_comm_cfg', JSON.stringify(cfg));
+      syncCommUI();
+      recalc();
+    }
+
+    function syncCommUI() {
+      const cfg = getCommConfig();
+      document.getElementById('topSummaryLine').textContent =
+        `R:${cfg.rozgar}% | Ride:${cfg.ride}% | B:${cfg.bazaar}% | D:${cfg.delivery}% | Cap: ${cfg.cap}`;
+      document.getElementById('stCommMode').textContent = `${cfg.rozgar}% ${cfg.locked ? 'Locked' : 'Auto'}`;
+      document.getElementById('modRatePill').textContent = `Comm: ${cfg[currentMod]}%`;
+      const pctRozgar = document.getElementById('pctRozgar');
+      if (pctRozgar) {
+        pctRozgar.value = cfg.rozgar;
+        document.getElementById('pctRide').value = cfg.ride;
+        document.getElementById('pctBazaar').value = cfg.bazaar;
+        document.getElementById('pctDelivery').value = cfg.delivery;
+        document.getElementById('commCap').value = cfg.cap;
+      }
+      const lockBtn = document.getElementById('lockBannerBtn');
+      if (lockBtn) {
+        lockBtn.textContent = cfg.locked ? 'Commission Lock: ON (Fixed - Tap to Unlock)' : 'Commission Lock: OFF (Tap to Lock)';
+        lockBtn.className = cfg.locked ? 'warn' : 'success';
+      }
+    }
+
+    function setModule(mod) {
+      currentMod = mod;
+      ['rozgar', 'ride', 'bazaar', 'delivery'].forEach(m => {
+        document.getElementById('tab-' + m).classList.toggle('active', m === mod);
+      });
+      const titles = { rozgar: 'Rozgar (20 Kaam)', ride: 'Ride Booking', bazaar: 'Bazaar / Kirana', delivery: 'Delivery' };
+      document.getElementById('modTitle').textContent = titles[mod];
+      const sel = document.getElementById('serviceSelect');
+      sel.innerHTML = (MOD_SERVICES[mod] || []).map(item => `<option value="${escapeAttr(item)}">${escapeHtml(item)}</option>`).join('');
+      document.getElementById('quickChips').innerHTML = [100, 250, 500, 1000].map(amt =>
+        `<button type="button" class="chip" onclick="setAmt(${amt})">₹${amt}</button>`
+      ).join('');
+      syncCommUI();
+      recalc();
+    }
+
+    function onServiceChange() { recalc(); }
+    function setAmt(amt) { document.getElementById('amountInput').value = amt; recalc(); }
+
+    function calcSplit(amt, mod) {
+      const cfg = getCommConfig();
+      const pct = Number(cfg[mod] ?? 30);
+      let company = Math.round((amt * pct) / 100);
+      if (cfg.cap > 0 && company > cfg.cap) company = cfg.cap;
+      if (company > amt) company = amt;
+      return { amt, pct, company, provider: Math.max(0, amt - company) };
+    }
+
+    function recalc() {
+      const amt = Math.max(0, Number(document.getElementById('amountInput').value || 0));
+      const res = calcSplit(amt, currentMod);
+      document.getElementById('outCompany').textContent = `₹${res.company}`;
+      document.getElementById('outProvider').textContent = `₹${res.provider}`;
+      document.getElementById('outPct').textContent = `${res.pct}%`;
+    }
+
+    function openRCModal() { document.getElementById('rcModal').classList.add('open'); syncAuthViews(); }
+    function openOwnerModal() { document.getElementById('ownerModal').classList.add('open'); syncAuthViews(); syncOwnerUI(); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function lockOwner() { ownerUnlocked = false; syncAuthViews(); }
+
+    function syncAuthViews() {
+      document.getElementById('rcAuthBox').classList.toggle('hidden', ownerUnlocked);
+      document.getElementById('rcPanel').classList.toggle('hidden', !ownerUnlocked);
+      document.getElementById('ownerAuthBox').classList.toggle('hidden', ownerUnlocked);
+      document.getElementById('ownerPanel').classList.toggle('hidden', !ownerUnlocked);
+    }
+
+    function unlockRC() {
+      const raw = (document.getElementById('rcPinInput').value || '').replace(/\D/g, '');
+      if (raw === MASTER_PIN || raw === getPin()) { ownerUnlocked = true; document.getElementById('rcPinInput').value = ''; syncAuthViews(); syncCommUI(); }
+      else alert('Galat PIN! (PIN: 7758)');
+    }
+
+    function unlockOwner() {
+      const raw = (document.getElementById('ownerPinInput').value || '').replace(/\D/g, '');
+      if (raw === MASTER_PIN || raw === getPin()) { ownerUnlocked = true; document.getElementById('ownerPinInput').value = ''; syncAuthViews(); syncOwnerUI(); }
+      else alert('Galat PIN! (PIN: 7758)');
+    }
+
+    function toggleCommLock() {
+      if (!ownerUnlocked) { openRCModal(); return; }
+      const cfg = getCommConfig();
+      cfg.locked = !cfg.locked;
+      setCommConfig(cfg);
+    }
+
+    function applyPhase(phase) {
+      const cfg = getCommConfig();
+      if (cfg.locked) { alert('Commission Lock ON hai. Pehle Lock OFF karein.'); return; }
+      if (phase === 1) { cfg.rozgar = 30; cfg.ride = 30; cfg.bazaar = 30; cfg.delivery = 30; cfg.phase = 1; }
+      if (phase === 2) { cfg.rozgar = 20; cfg.ride = 20; cfg.bazaar = 15; cfg.delivery = 15; cfg.phase = 2; }
+      if (phase === 3) { cfg.rozgar = 25; cfg.ride = 25; cfg.bazaar = 20; cfg.delivery = 20; cfg.phase = 3; }
+      setCommConfig(cfg);
+    }
+
+    function saveCommissionSettings() {
+      const prev = getCommConfig();
+      setCommConfig({
+        rozgar: clampPct(document.getElementById('pctRozgar').value),
+        ride: clampPct(document.getElementById('pctRide').value),
+        bazaar: clampPct(document.getElementById('pctBazaar').value),
+        delivery: clampPct(document.getElementById('pctDelivery').value),
+        cap: Math.max(0, Number(document.getElementById('commCap').value || 0)),
+        locked: prev.locked,
+        phase: prev.phase
+      });
+      alert('Commission % & Cap save ho gaya.');
+    }
+
+    function clampPct(v) { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 30; }
+
+    function syncOwnerUI() {
+      document.getElementById('ownerCompany').value = localStorage.getItem('ai1_company') || 'ALL INDIA NO 1';
+      document.getElementById('ownerUpi').value = localStorage.getItem('ai1_upi') || '';
+      document.getElementById('ownerBankAcc').value = localStorage.getItem('ai1_bank_acc') || '';
+      document.getElementById('ownerBankIfsc').value = localStorage.getItem('ai1_bank_ifsc') || '';
+      document.getElementById('ownerEmail').value = localStorage.getItem('ai1_email') || '';
+    }
+
+    function saveOwnerSettings() {
+      localStorage.setItem('ai1_company', document.getElementById('ownerCompany').value.trim() || 'ALL INDIA NO 1');
+      localStorage.setItem('ai1_upi', document.getElementById('ownerUpi').value.trim());
+      localStorage.setItem('ai1_bank_acc', document.getElementById('ownerBankAcc').value.trim());
+      localStorage.setItem('ai1_bank_ifsc', document.getElementById('ownerBankIfsc').value.trim().toUpperCase());
+      localStorage.setItem('ai1_email', document.getElementById('ownerEmail').value.trim());
+      alert('Owner settings (UPI, Bank A/C, IFSC) save ho gayi.');
+    }
+    function payCommissionUPI() {
+      const upi = (localStorage.getItem('ai1_upi') || '').trim();
+      if (!upi) { alert('Pehle Owner Panel mein Company UPI ID daalein.'); openOwnerModal(); return; }
+      const amt = Math.max(1, Number(document.getElementById('amountInput').value || 0));
+      const split = calcSplit(amt, currentMod);
+      const company = encodeURIComponent(localStorage.getItem('ai1_company') || 'ALL INDIA NO 1');
+      const note = encodeURIComponent(`${currentMod.toUpperCase()} Commission`);
+      window.location.href = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${company}&am=${split.company}&cu=INR&tn=${note}`;
+    }
+
+    function getLogs() { try { return JSON.parse(localStorage.getItem('ai1_logs') || '[]'); } catch (_) { return []; } }
+    function saveLogs(logs) { localStorage.setItem('ai1_logs', JSON.stringify(logs)); document.getElementById('stQueue').textContent = String(logs.length); renderLogs(); }
+
+    function saveRecordAndSync() {
+      const amt = Math.max(1, Number(document.getElementById('amountInput').value || 0));
+      const svc = document.getElementById('serviceSelect').value;
+      const customNote = document.getElementById('noteInput').value.trim();
+      const split = calcSplit(amt, currentMod);
+      const logs = getLogs();
+      logs.unshift({
+        id: 'AI1-' + Date.now(), ts: new Date().toLocaleString('en-IN'), mod: currentMod, service: svc,
+        note: customNote || svc, amt: split.amt, pct: split.pct, company: split.company, provider: split.provider,
+        status: 'Pending', utr: ''
+      });
+      saveLogs(logs);
+      alert(`Record save ho gaya! Company: ₹${split.company}, Partner: ₹${split.provider}`);
+    }
+
+    function cycleLogStatus(id) {
+      const states = ['Pending', 'UTR Submitted', 'Verified', 'Dispute'];
+      const logs = getLogs();
+      const idx = logs.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const next = states[(states.indexOf(logs[idx].status || 'Pending') + 1) % states.length];
+      logs[idx].status = next;
+      if (next === 'UTR Submitted' && !logs[idx].utr) {
+        const utr = prompt('UTR number daalein (optional):', '');
+        if (utr !== null) logs[idx].utr = utr.trim();
+      }
+      saveLogs(logs);
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      const el = document.getElementById('logsList');
+      if (!logs.length) { el.innerHTML = '<div class="hint">Abhi koi record nahi hai.</div>'; return; }
+      el.innerHTML = logs.slice(0, 25).map(l => `
+        <div class="log-item" onclick="cycleLogStatus('${escapeAttr(l.id)}')">
+          <div><strong>${escapeHtml(l.mod.toUpperCase())}</strong> - ${escapeHtml(l.note)} <span class="pill">${escapeHtml(l.status || 'Pending')}</span></div>
+          <div class="hint">Amt: ₹${l.amt} | Comm (${l.pct}%): ₹${l.company} | Provider: ₹${l.provider}${l.utr ? ' | UTR: ' + escapeHtml(l.utr) : ''}</div>
+          <div class="hint">${escapeHtml(l.ts)} (Tap to change status)</div>
+        </div>
+      `).join('');
+    }
+
+    function shareReceiptWA() {
+      const l = getLogs()[0];
+      if (!l) { alert('Pehle ek record save karein.'); return; }
+      const company = localStorage.getItem('ai1_company') || 'ALL INDIA NO 1';
+      const upi = localStorage.getItem('ai1_upi') || '';
+      const acc = localStorage.getItem('ai1_bank_acc') || '';
+      const ifsc = localStorage.getItem('ai1_bank_ifsc') || '';
+      const txt =
+        `${company} Receipt\nModule: ${l.mod.toUpperCase()} (${l.note})\n` +
+        `Amount: ₹${l.amt} | Comm (${l.pct}%): ₹${l.company} | Provider: ₹${l.provider}\n` +
+        `Status: ${l.status || 'Pending'}${l.utr ? `\nUTR: ${l.utr}` : ''}` +
+        `${upi ? `\nUPI ID: ${upi}` : ''}${(acc || ifsc) ? `\nBank A/C: ${acc || '-'}${ifsc ? ' | IFSC: ' + ifsc : ''}` : ''}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    function exportCSV() {
+      const logs = getLogs();
+      if (!logs.length) { alert('Export karne ke liye koi record nahi hai.'); return; }
+      const headers = ['id', 'ts', 'mod', 'service', 'note', 'amt', 'pct', 'company', 'provider', 'status', 'utr'];
+      const rows = [headers.join(',')].concat(logs.map(l => headers.map(h => `"${String(l[h] ?? '').replace(/"/g, '""')}"`).join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'all-india-no-1-logs.csv';
+      a.click();
+    }
+
+    function exportBackupJSON() {
+      const keys = ['ai1_company', 'ai1_upi', 'ai1_bank_acc', 'ai1_bank_ifsc', 'ai1_email', 'ai1_comm_cfg', 'ai1_logs'];
+      const data = {};
+      keys.forEach(k => { data[k] = localStorage.getItem(k); });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      a.download = 'all-india-no-1-backup.json';
+      a.click();
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          Object.keys(data).forEach(k => { if (data[k] !== null && data[k] !== undefined) localStorage.setItem(k, String(data[k])); });
+          syncCommUI(); syncOwnerUI(); saveLogs(getLogs()); recalc();
+          alert('Backup import ho gaya.');
+        } catch (_) { alert('Invalid JSON backup file.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearLogsConfirm() { if (confirm('Saare saved records delete karne hain?')) saveLogs([]); }
+    function escapeHtml(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function escapeAttr(s) { return escapeHtml(s); }
+
+    (function init() {
+      const cfg = getCommConfig();
+      if (!localStorage.getItem('ai1_comm_cfg')) localStorage.setItem('ai1_comm_cfg', JSON.stringify(cfg));
+      setModule('rozgar');
+      saveLogs(getLogs());
+      syncOwnerUI();
+    })();
+  </script>
+</body>
+</html>
