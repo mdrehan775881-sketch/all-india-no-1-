@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b57d0">
+<title>all' no 1 sarvice</title>
+<style>
+  :root { --p:#0b57d0; --bg:#f4f6fa; --card:#fff; --txt:#1a1a1a; --mut:#666; --ok:#0a7d3c; --bd:#e0e4ec; }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--txt); padding-bottom:88px; }
+  header { background:var(--p); color:#fff; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:10; gap:8px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:16px; }
+  .hdr-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  header button { background:rgba(255,255,255,.2); color:#fff; border:0; padding:6px 10px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12px; }
+  .netbar { background:#e8f0fe; color:#0b57d0; font-size:12px; padding:6px 12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--bd); gap:8px; flex-wrap:wrap; }
+  .tabs { display:flex; overflow-x:auto; background:#fff; border-bottom:1px solid var(--bd); scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; padding:11px 12px; text-align:center; font-size:12px; font-weight:600; color:var(--mut); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+  .tab.active { color:var(--p); border-color:var(--p); }
+  .wrap { padding:12px; max-width:620px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0 0 8px; font-size:15px; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px dashed var(--bd); font-size:13px; gap:8px; }
+  .row:last-child { border:0; }
+  label { display:block; font-size:12px; color:var(--mut); margin:8px 0 4px; font-weight:600; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid var(--bd); border-radius:8px; font-size:14px; background:#fff; }
+  textarea { min-height:88px; font-family:ui-monospace,monospace; font-size:12px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .stat { background:#f8fafc; border:1px solid var(--bd); border-radius:10px; padding:8px; text-align:center; }
+  .stat b { display:block; font-size:15px; color:var(--p); }
+  .stat span { font-size:11px; color:var(--mut); }
+  .btn { width:100%; padding:11px; border:0; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; margin-top:10px; }
+  .btn-p { background:var(--p); color:#fff; }
+  .btn-ok { background:var(--ok); color:#fff; }
+  .btn-g { background:#eef2f7; color:var(--txt); }
+  .btn-d { background:#fee2e2; color:#991b1b; }
+  .split-box { background:#f0f6ff; border:1px solid #c9ddff; border-radius:10px; padding:10px; margin-top:10px; font-size:14px; }
+  .radar-box { background:#f8fafc; border:1px solid var(--bd); border-radius:10px; padding:10px; margin-top:10px; font-size:13px; }
+  .phase-btns { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+  .phase-btns button { padding:8px 4px; font-size:12px; border:1px solid var(--bd); border-radius:8px; background:#fff; font-weight:700; cursor:pointer; }
+  .phase-btns button.active { background:var(--p); color:#fff; border-color:var(--p); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; max-height:240px; overflow-y:auto; padding-right:2px; }
+  .chip { font-size:12px; padding:6px 9px; border-radius:99px; border:1px solid var(--bd); background:#f8fafc; color:var(--txt); cursor:pointer; }
+  .chip.active { background:#e8f0fe; border-color:var(--p); color:var(--p); font-weight:700; }
+  .badge { display:inline-block; padding:3px 8px; border-radius:99px; font-size:11px; font-weight:700; background:#e8f0fe; color:var(--p); }
+  .hope-box { background:#f0fdf4; border:1px solid #bbf7d0; color:#166534; border-radius:10px; padding:10px; font-size:12px; margin-top:10px; line-height:1.45; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:13px; padding:5px 0; }
+  .chk input { width:auto; }
+  .joke-box { background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:10px; font-size:13px; color:#78350f; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .joke-box button { border:0; background:#f59e0b; color:#fff; padding:6px 10px; border-radius:8px; font-weight:700; cursor:pointer; white-space:nowrap; }
+  .hidden { display:none !important; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center; z-index:50; }
+  .modal { background:#fff; width:100%; max-width:620px; border-radius:16px 16px 0 0; padding:16px; max-height:92vh; overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1>all' no 1 sarvice</h1>
+  <div class="hdr-actions">
+    <button id="installBtn" type="button" class="hidden" onclick="installPWA()">Install App</button>
+    <button type="button" onclick="openProvider()">Partner / Rate</button>
+    <button id="addJobBtn" type="button" class="owner-only hidden" onclick="openAddJob()">+ Kaam</button>
+    <button id="launchBtn" type="button" class="owner-only hidden" onclick="openLaunch()">Launch</button>
+    <button id="ownerBtn" type="button" class="owner-only hidden" onclick="openOwner()">Owner</button>
+  </div>
+</header>
+<div class="netbar">
+  <span id="netStatus">Status: Checking...</span>
+  <span id="queueBadge" class="owner-only hidden">Queue: 0</span>
+  <span id="partnerSummary">Partner: Self-rate ready</span>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('rozgar',this)">Rozgar</div>
+  <div class="tab" onclick="switchTab('online',this)">Online</div>
+  <div class="tab" onclick="switchTab('ride',this)">Ride</div>
+  <div class="tab" onclick="switchTab('bazaar',this)">Bazaar</div>
+  <div class="tab" onclick="switchTab('delivery',this)">Delivery</div>
+  <div id="otherTab" class="tab owner-only hidden" onclick="switchTab('other',this)">Custom</div>
+</div>
+<div class="wrap">
+  <div id="reqBanner" class="card owner-only hidden" style="border-color:#0b57d0;background:#eef5ff;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div>
+        <strong id="reqBannerTitle">Naya kaam approval ke liye aaya hai</strong>
+        <div id="reqBannerSub" style="font-size:12px;color:#444;"></div>
+      </div>
+      <button type="button" class="btn btn-ok" style="width:auto;margin:0;padding:8px 12px;" onclick="approveTopRequest()">1-Tap Approve &amp; Add</button>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h2 id="modTitle" style="margin:0;">Rozgar</h2>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="badge" id="modAvailBadge">Open: 0</span>
+        <span class="badge" id="activePhaseBadge">30%</span>
+      </div>
+    </div>
+    <p id="modDesc" style="margin:6px 0 0;font-size:13px;color:var(--mut);">Worker / Provider apna rate khud select karega; commission split hisab se calculate hoga.</p>
+    <div style="margin-top:10px;">
+      <div id="modChipsLabel" style="font-size:12px;font-weight:700;color:var(--mut);">Uplabdh Categories (Tap to fill)</div>
+      <div class="chips" id="modChips"></div>
+    </div>
+    <div id="availHopeBox" class="hope-box">
+      Abhi is kaam ya area mein turant aadmi/gaadi uplabdh na ho to bhi udas mat hon — aapka rate aur request save ho jayegi.
+    </div>
+  </div>
+  <div class="card hidden" id="rideDispatchCard">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h2 style="margin:0;">Instant Ride, Parcel &amp; Bhada Dispatch</h2>
+      <button type="button" class="btn btn-g" style="width:auto;margin:0;padding:5px 10px;font-size:12px;" onclick="detectPickupGPS()">GPS Pickup</button>
+    </div>
+    <div class="grid2">
+      <div><label for="rentalMode">Option</label>
+        <select id="rentalMode" onchange="syncRideDispatch()">
+          <option value="Instant Ride">Instant Ride</option>
+          <option value="Bike Taxi / Parcel">Bike Taxi / Parcel</option>
+          <option value="Bhade Par De (List)">Bhade Par De (List)</option>
+          <option value="Bhade Par Le (Rent)">Bhade Par Le (Rent)</option>
+        </select>
+      </div>
+      <div><label for="rideVeh">Vahan Type</label>
+        <select id="rideVeh" onchange="syncRideDispatch()">
+          <option value="Bike">Bike</option>
+          <option value="Rickshaw">Rickshaw</option>
+          <option value="E-Rickshaw">E-Rickshaw</option>
+          <option value="Car">Car</option>
+          <option value="Taxi">Taxi</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div><label for="vehNo">Gaadi No. / Owner (optional)</label><input type="text" id="vehNo" placeholder="e.g. UK04AB1234" oninput="syncRideDispatch()"></div>
+      <div><label for="rentDays">Est. Distance (km) / Days</label><input type="text" id="rentDays" placeholder="e.g. 5 km or 1 Din" oninput="syncRideDispatch()"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="pickupLoc">Pickup / Handover Jagah</label><input type="text" id="pickupLoc" placeholder="e.g. Station Gate 1" oninput="syncRideDispatch()"></div>
+      <div><label for="dropLoc">Drop / Return Jagah</label><input type="text" id="dropLoc" placeholder="e.g. Bus Stand / Same Point" oninput="syncRideDispatch()"></div>
+    </div>
+    <label for="driverStatus">Live Dispatch Status</label>
+    <input type="text" id="driverStatus" value="Ready — aas-paas ke partner/gaadi ko alert jayega" readonly>
+    <div id="radarBox" class="radar-box hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="radarTitle">Aas-paas captain / gaadi dhoondi ja rahi hai...</strong>
+        <span class="badge" id="radarTimer">0s</span>
+      </div>
+      <div id="radarDetail" style="font-size:12px;color:var(--mut);margin-top:4px;"></div>
+      <div id="captainCard" class="hidden" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);font-size:12px;">
+        <div><strong>Matched Partner:</strong> <span id="capName">-</span> • <span id="capEta">-</span></div>
+        <div style="margin-top:4px;"><strong>Pickup OTP:</strong> <span class="badge" id="rideOtp">0000</span></div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button type="button" class="btn btn-ok" style="margin:0;flex:1;padding:8px;" onclick="acceptRideLive()">Partner Accept</button>
+        <button type="button" class="btn btn-d" style="margin:0;flex:1;padding:8px;" onclick="cancelRideSearch()">Cancel</button>
+      </div>
+    </div>
+    <button type="button" class="btn btn-p" onclick="startInstantRide()">Ride / Bhada Book Karein (Live Search)</button>
+    <button type="button" class="btn btn-g" onclick="sendRideRequest()">WhatsApp Par Broadcast Karein</button>
+  </div>
+  <div class="card">
+    <h2>Booking, Apna Rate, Split &amp; Settlement</h2>
+    <div class="grid2">
+      <div><label for="custName">Customer / Buyer Name</label><input type="text" id="custName" placeholder="Optional"></div>
+      <div><label for="areaPin">Area / Pin Code (ya Online)</label><input type="text" id="areaPin" placeholder="e.g. 400001 ya Online"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="taskAmt">Apna Rate / Amount (₹, 51+)</label><input type="number" id="taskAmt" value="100" min="51" oninput="updateSplit()"></div>
+      <div><label for="selfRatePreset">Quick Apna Rate Chunain</label>
+        <select id="selfRatePreset" onchange="applySelfRatePreset()">
+          <option value="">Custom / Chip Rate</option>
+          <option value="80">₹80 (E-Rickshaw / Water Can)</option>
+          <option value="120">₹120 (Food / Tiffin / Parcel)</option>
+          <option value="250">₹250 (Kaam / Online Task)</option>
+          <option value="500">₹500 (Half-Day / Design)</option>
+          <option value="1500">₹1500 (Car Bhada / Website)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div><label for="taskNote">Kaam / Gaadi / Order Detail</label><input type="text" id="taskNote" placeholder="e.g. Biryani, Electrician, Editing"></div>
+      <div><label for="payStatus">Settlement Status</label>
+        <select id="payStatus">
+          <option value="Pending">Pending</option>
+          <option value="UTR Submitted">UTR Submitted</option>
+          <option value="Verified">Verified</option>
+          <option value="Dispute">Dispute</option>
+        </select>
+      </div>
+    </div>
+    <label for="utrInput">UPI UTR / Ref No.</label>
+    <input type="text" id="utrInput" placeholder="e.g. 635912345678">
+    <div class="split-box">
+      <div class="row"><span>Company Commission (<strong id="pctOut">30</strong>%)</span><strong id="compOut">₹30</strong></div>
+      <div class="row"><span>Worker / Owner ko milega</span><strong id="provOut" style="color:var(--ok);">₹70</strong></div>
+      <div class="row owner-only hidden" style="font-size:12px;color:var(--mut);"><span>Max Cap per task</span><span id="capOut">No cap</span></div>
+    </div>
+    <button type="button" class="btn btn-ok" onclick="payCommissionUPI()">Company Commission Pay Karein (UPI)</button>
+    <button type="button" class="btn btn-p" onclick="saveRecord()">Record Save Karein</button>
+    <button type="button" class="btn btn-g" onclick="submitForApproval()">Request Bhejein</button>
+    <button type="button" class="btn btn-g owner-only hidden" onclick="pullRemoteLogs(false)">Pull Live Logs</button>
+    <div class="card owner-only hidden" style="margin-top:10px;padding:10px;margin-bottom:4px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong style="font-size:13px;">Pending Approval Queue (<span id="reqCount">0</span>)</strong>
+        <button type="button" class="btn btn-g" style="width:auto;margin:0;padding:5px 10px;font-size:12px;" onclick="pasteApprovalCode()">Paste Req</button>
+      </div>
+      <div id="reqList" style="font-size:12px;color:var(--mut);margin-top:6px;">Koi pending request nahi.</div>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-g" style="margin:0;flex:1;" onclick="shareReceiptWA()">WhatsApp Receipt</button>
+      <button type="button" class="btn btn-g owner-only hidden" style="margin:0;flex:1;" onclick="exportCsv()">Copy CSV</button>
+      <button type="button" class="btn btn-g owner-only hidden" style="margin:0;flex:1;" onclick="downloadFile('csv')">DL .CSV</button>
+      <button type="button" class="btn btn-g owner-only hidden" style="margin:0;flex:1;" onclick="downloadFile('json')">DL .JSON</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-g owner-only hidden" style="margin:0;flex:1;" onclick="flushQueue()">Retry Sync</button>
+      <button type="button" class="btn btn-g" style="margin:0;flex:1;" onclick="clearLogs()">Clear Logs</button>
+      <button type="button" class="btn btn-g" style="margin:0;flex:1;" onclick="openLegal()">Privacy</button>
+    </div>
+    <div id="syncStatus" class="owner-only hidden" style="font-size:11px;color:var(--mut);margin-top:6px;">Sync: Local ready</div>
+  </div>
+  <div class="card">
+    <h2>Summary &amp; Recent Records (Tap to Cycle Status)</h2>
+    <div class="grid3">
+      <div class="stat"><b id="sumAmt">₹0</b><span>Total Volume</span></div>
+      <div class="stat"><b id="sumCo" style="color:var(--ok);">₹0</b><span>Company Comm</span></div>
+      <div class="stat"><b id="sumProv">₹0</b><span>Provider Payout</span></div>
+    </div>
+    <div class="grid2" style="margin-top:8px;">
+      <div><label for="filterStatus">Status Filter</label>
+        <select id="filterStatus" onchange="renderLogs()">
+          <option value="ALL">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="UTR Submitted">UTR Submitted</option>
+          <option value="Verified">Verified</option>
+          <option value="Dispute">Dispute</option>
+        </select>
+      </div>
+      <div><label for="searchLog">Search Note / UTR / Pin</label><input type="text" id="searchLog" oninput="renderLogs()" placeholder="e.g. 6359 or Biryani"></div>
+    </div>
+    <div id="logList" style="font-size:13px;color:var(--mut);margin-top:8px;">Abhi koi record nahi.</div>
+  </div>
+  <div class="joke-box">
+    <div id="jokeText">Loading...</div>
+    <button type="button" onclick="nextJoke()">Next</button>
+  </div>
+</div>
+
+<div id="addJobModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Kaam Jorain / Badlein</h2>
+      <button type="button" onclick="closeAddJob()" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <label for="newJobTab">Category / Tab</label>
+    <select id="newJobTab" onchange="renderManageJobs();">
+      <option value="rozgar">Rozgar</option>
+      <option value="online">Online Kaam</option>
+      <option value="ride">Ride &amp; Bhada</option>
+      <option value="bazaar">Bazaar</option>
+      <option value="delivery">Delivery</option>
+      <option value="other">Custom</option>
+    </select>
+    <label for="newJobBulk">Ek ya Kayi Kaam (har line: Naam, Rate — 51+)</label>
+    <textarea id="newJobBulk" placeholder="AC Installation, 500&#10;Reels Editing, 300"></textarea>
+    <label for="newJobRate">Default Rate (₹, 51+)</label>
+    <input type="number" id="newJobRate" min="51" value="250">
+    <button type="button" class="btn btn-ok" onclick="addCustomJobsBulk()">Save Karein</button>
+    <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0;">
+    <div id="manageJobList"></div>
+  </div>
+</div>
+
+<div id="providerModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Partner / Worker Rate</h2>
+      <button type="button" onclick="closeProvider()" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <label>Naam / Shop / Gaadi Owner</label><input type="text" id="pName" placeholder="e.g. Raju Electrician">
+    <label>Phone / WhatsApp</label><input type="tel" id="pPhone" placeholder="98xxxxxxxx">
+    <label>Apna Rate (₹, 51+)</label><input type="number" id="pRate" min="51" placeholder="e.g. 300">
+    <button type="button" class="btn btn-p" onclick="savePartner()">Apply Karein</button>
+  </div>
+</div>
+
+<div id="ownerModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Owner Panel</h2>
+      <button type="button" onclick="closeOwner()" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <div id="pinGate">
+      <label>Owner PIN</label>
+      <input type="password" id="pinInput" inputmode="numeric">
+      <button type="button" class="btn btn-p" onclick="unlockOwner()">Unlock</button>
+    </div>
+    <div id="ownerControls" class="hidden">
+      <div class="phase-btns">
+        <button type="button" id="pb1" onclick="setCommPhase(1)">Phase 1</button>
+        <button type="button" id="pb2" onclick="setCommPhase(2)">Phase 2</button>
+        <button type="button" id="pb3" onclick="setCommPhase(3)">Phase  3</button>
+      </div>
+      <div id="phaseStatus" style="margin-top:8px;font-size:12px;color:#444;"></div>
+      <div class="grid2">
+        <div><label>Rozgar (%)</label><input type="number" id="ov_rozgar" min="0" max="100"></div>
+        <div><label>Online (%)</label><input type="number" id="ov_online" min="0" max="100"></div>
+        <div><label>Ride (%)</label><input type="number" id="ov_ride" min="0" max="100"></div>
+        <div><label>Bazaar (%)</label><input type="number" id="ov_bazaar" min="0" max="100"></div>
+        <div><label>Delivery (%)</label><input type="number" id="ov_delivery" min="0" max="100"></div>
+        <div><label>Custom (%)</label><input type="number" id="ov_other" min="0" max="100"></div>
+      </div>
+      <label>Max Cap (₹)</label><input type="number" id="maxCap" min="0" value="0">
+      <button type="button" class="btn btn-p" onclick="saveManualPct()">Save % &amp; Cap</button>
+      <label>Company UPI ID (Aapka kaam)</label><input type="text" id="ownerUpi" placeholder="apna-upi@bank">
+      <label>Bank Account Number (Aapka kaam)</label><input type="text" id="ownerBankAcc" inputmode="numeric" placeholder="Account number daalein">
+      <label>IFSC Code (Aapka kaam)</label><input type="text" id="ownerBankIfsc" style="text-transform:uppercase;" placeholder="IFSC daalein">
+      <div style="display:flex;gap:8px;align-items:center;margin-top:6px;">
+        <div id="bankPreview" style="font-size:12px;color:var(--mut);flex:1;"></div>
+        <button type="button" class="btn btn-g" style="width:auto;margin:0;padding:5px 10px;font-size:12px;" onclick="copyBankDetails()">Copy A/C</button>
+      </div>
+      <label>Company Name</label><input type="text" id="ownerName" value="all' no 1 sarvice">
+      <label>Owner Email</label><input type="email" id="ownerEmail">
+      <label>Naya PIN</label><input type="password" id="newPin" inputmode="numeric">
+      <label>Remote Config URL</label><input type="text" id="remoteCfgUrl">
+      <button type="button" class="btn btn-g" onclick="fetchRemoteConfig(false)">Pull Config</button>
+      <label>Sheet Webhook URL</label><input type="text" id="sheetUrl">
+      <label>Supabase URL</label><input type="text" id="supaUrl">
+      <label>Supabase Key</label><input type="text" id="supaKey">
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button type="button" class="btn btn-g" style="margin:0;flex:1;" onclick="saveSettings()">Save Settings</button>
+        <button type="button" class="btn btn-g" style="margin:0;flex:1;" onclick="testSyncConnection()">Test Sync</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button type="button" class="btn btn-g" style="margin:0;" onclick="exportBackup()">Export JSON</button>
+        <button type="button" class="btn btn-g" style="margin:0;" onclick="importBackup()">Import JSON</button>
+      </div>
+      <textarea id="backupBox" style="margin-top:8px;"></textarea>
+      <button type="button" class="btn btn-d" onclick="lockOwner()">Owner Lock</button>
+    </div>
+  </div>
+</div>
+
+<div id="launchModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Launch Checklist (Aapka kaam)</h2>
+      <button type="button" onclick="closeLaunch()" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <div id="launchChecks"></div>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <button type="button" class="btn btn-g" style="margin:0;" onclick="showPwaTpl('manifest')">manifest</button>
+      <button type="button" class="btn btn-g" style="margin:0;" onclick="showPwaTpl('sw')">sw.js</button>
+      <button type="button" class="btn btn-g" style="margin:0;" onclick="showPwaTpl('assetlinks')">assetlinks</button>
+    </div>
+    <textarea id="pwaTplBox" style="margin-top:8px;" readonly></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <button type="button" class="btn btn-g" style="margin:0;flex:1;" onclick="copyPwaTpl()">Copy</button>
+      <button type="button" class="btn btn-p" style="margin:0;flex:1;" onclick="downloadPwaTpl()">Download File</button>
+    </div>
+  </div>
+</div>
+
+<div id="legalModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Privacy &amp; Terms</h2>
+      <button type="button" onclick="document.getElementById('legalModal').classList.add('hidden')" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <p style="font-size:13px;color:#444;line-height:1.5;">
+      Service providers apna rate khud chunte hain; commission split booking ke waqt dikhta hai.
+    </p>
+  </div>
+</div>
+
+<script>
+const MIN_RATE = 51;
+const TAB_KEYS = ["rozgar","online","ride","bazaar","delivery","other"];
+const MOD_ITEMS = {
+  rozgar: [
+    ["Electrician",250],["Plumber",200],["Carpenter",300],["Painter",350],["AC Repair",400],
+    ["RO Service",250],["Mason",450],["Welder",350],["Driver",500],["Mechanic",300],
+    ["Cleaner",200],["Cook",400],["Babysitter",350],["Gardener",250],["Pest Control",500],
+    ["CCTV Tech",400],["Mobile Repair",250],["Tailor",200],["Barber",150],["Helper",300]
+  ],
+  online: [
+    ["Data Entry",200],["Typing",150],["Resume Design",250],["Logo Design",350],["Video Editing",400],
+    ["Website Design",1500],["Online Tuition",250],["Excel / Sheet",300],["GST Help",500],["Form Help",120]
+  ],
+  ride: [
+    ["Bike Taxi",60],["Bike Parcel",80],["Auto Ride",120],["E-Rickshaw",250],["Car Bhada",1500],
+    ["Outstation",1200],["Tempo Bhada",1800],["Airport Drop",500]
+  ],
+  bazaar: [
+    ["Kirana Order",350],["Sabzi & Fruits",180],["Electronics",950],["Kapde",600],["Medicine",280],
+    ["Monthly Ration",1200],["Stationery",220]
+  ],
+  delivery: [
+    ["Local Parcel",70],["Food Delivery",90],["Tiffin",120],["Biryani",180],["Water Can",60],
+    ["Medicine Drop",80],["Express Courier",180]
+  ],
+  other: []
+};
+const MOD_INFO = {
+  rozgar: { title: "Rozgar", desc: "Worker / Provider apna rate khud select karega.", label: "Categories" },
+  online: { title: "Online Kaam", desc: "Ghar baithe digital kaam — apna rate chunein.", label: "Categories" },
+  ride: { title: "Ride & Bhada", desc: "Instant ride, parcel ya bhade par gaadi.", label: "Options" },
+  bazaar: { title: "Bazaar", desc: "Kirana, ration aur daily items.", label: "Categories" },
+  delivery: { title: "Delivery", desc: "Khana, tiffin, pani aur parcel.", label: "Options" },
+  other: { title: "Custom", desc: "Aapke apne custom kaam.", label: "Custom list" }
+};
+const COMM_PHASES = {
+  1: { rozgar:30, online:30, ride:30, bazaar:30, delivery:30, other:30 },
+  2: { rozgar:25, online:25, ride:25, bazaar:25, delivery:25, other:25 },
+  3: { rozgar:20, online:20, ride:20, bazaar:20, delivery:20, other:20 }
+};
+const LAUNCH_ITEMS = ["manifest.json & icons live","HTTPS + sw.js active",".well-known/assetlinks.json live","Privacy URL live"];
+const JOKES = ["Rate aapka, kaam saaf, hisab seedha.","OTP check karke hi ride start karein."];
+
+const K_LOGS="ai1_logs_v65", K_QUEUE="ai1_queue_v65", K_REQS="ai1_reqs_v65", K_CFG="ai1_cfg_v65", K_PARTNER="ai1_partner_v65", K_CHK="ai1_chk_v65", K_CUSTOM="ai1_custom_v65", K_OV="ai1_ov_v65", K_HID="ai1_hid_v65", K_OWNER_UNLOCK="ai1_owner_ok_v65";
+let activeTab="rozgar", deferredPrompt=null, jokeIdx=0, ownerUnlocked=false, activeTplKey="manifest", rideSearchTimer=null, rideSearchSec=0, activeRideOtp="", activeDispatchId="";
+
+function loadJson(k,fb){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(fb));}catch(_){return fb;}}
+function saveJson(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function emptyMap(){return {rozgar:{},online:{},ride:{},bazaar:{},delivery:{},other:{}};}
+function emptyArr(){return {rozgar:[],online:[],ride:[],bazaar:[],delivery:[],other:[]};}
+function clampRate(v,fb){const n=Number(v);return Number.isFinite(n)&&n>=MIN_RATE?Math.round(n):Math.max(MIN_RATE,Math.round(Number(fb)||250));}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+
+function defaultCfg(){return {pin:"7758",phase:1,cap:0,pct:{rozgar:30,online:30,ride:30,bazaar:30,delivery:30,other:30},upi:"",bankAcc:"",bankIfsc:"",company:"all' no 1 sarvice",email:"",remoteCfgUrl:"",sheetUrl:"",supaUrl:"",supaKey:""};}
+function getCfg(){const d=defaultCfg(),s=loadJson(K_CFG,{});return {...d,...s,pct:{...d.pct,...(s.pct||{})}};}
+function setCfg(c){saveJson(K_CFG,c);}
+
+function isOwnerQuery(){return new URLSearchParams(location.search).get("owner")==="1";}
+function applyOwnerVisibility(){
+  document.querySelectorAll(".owner-only").forEach(el=>el.classList.toggle("hidden",!ownerUnlocked));
+  if(activeTab==="other" && !ownerUnlocked) switchTab("rozgar",document.querySelector(".tab"));
+}
+function lockOwner(){ownerUnlocked=false;sessionStorage.removeItem(K_OWNER_UNLOCK);closeOwner();applyOwnerVisibility();renderReqs();}
+
+function getModItems(tab){
+  const base=MOD_ITEMS[tab]||[], custom=(loadJson(K_CUSTOM,emptyArr())[tab]||[]), ov=(loadJson(K_OV,emptyMap())[tab]||{}), hid=new Set(loadJson(K_HID,emptyArr())[tab]||[]), list=[];
+  base.forEach(([name,rate],i)=>{const k="b:"+i;if(hid.has(k))return;const p=ov[k];list.push({key:k,name:p?.name||name,rate:clampRate(p?.rate,rate)});});
+  custom.forEach(([name,rate],i)=>{const k="c:"+i;if(hid.has(k))return;const p=ov[k];list.push({key:k,name:p?.name||name,rate:clampRate(p?.rate,rate)});});
+  return list;
+}
+
+function switchTab(tab,el){
+  if(tab==="other" && !ownerUnlocked) tab="rozgar";
+  activeTab=TAB_KEYS.includes(tab)?tab:"rozgar";
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  if(el){el.classList.add("active");el.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});}
+  document.getElementById("rideDispatchCard").classList.toggle("hidden",activeTab!=="ride");
+  if(activeTab==="online" && !document.getElementById("areaPin").value.trim()) document.getElementById("areaPin").value="Online";
+  renderModule();updateSplit();renderLogs();
+}
+
+function renderModule(){
+  const info=MOD_INFO[activeTab], items=getModItems(activeTab), logs=loadJson(K_LOGS,[]), openCount=logs.filter(r=>r.tab===activeTab&&r.status!=="Verified").length, cfg=getCfg();
+  document.getElementById("modTitle").textContent=info.title;
+  document.getElementById("modDesc").textContent=info.desc;
+  document.getElementById("modChipsLabel").textContent=info.label;
+  document.getElementById("modAvailBadge").textContent=`Open: ${openCount}`;
+  document.getElementById("activePhaseBadge").textContent=`${cfg.pct[activeTab]??30}%`;
+  const box=document.getElementById("modChips");
+  box.innerHTML="";
+  if(!items.length){box.innerHTML=`<div style="font-size:12px;color:var(--mut);">Is tab mein abhi koi item nahi hai.</div>`;}
+  else{items.forEach(it=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=`${it.name} ₹${it.rate}`;b.onclick=()=>fillItem(it.name,it.rate,b);box.appendChild(b);});}
+  document.getElementById("jokeText").textContent=JOKES[jokeIdx%JOKES.length];
+}
+
+function fillItem(name,rate,el){document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));if(el)el.classList.add("active");document.getElementById("taskNote").value=name;document.getElementById("taskAmt").value=clampRate(rate,250);updateSplit();}
+function applySelfRatePreset(){const v=Number(document.getElementById("selfRatePreset").value||0);if(v>=MIN_RATE){document.getElementById("taskAmt").value=v;updateSplit();}}
+function calcSplit(amt,tab){const cfg=getCfg(),pct=Number(cfg.pct[tab]??30);let comp=Math.round((amt*pct)/100);if(cfg.cap>0&&comp>cfg.cap)comp=cfg.cap;if(comp>amt)comp=amt;return {pct,comp,prov:Math.max(0,amt-comp),cap:cfg.cap};}
+function updateSplit(){const amt=clampRate(document.getElementById("taskAmt").value,100),sp=calcSplit(amt,activeTab);document.getElementById("pctOut").textContent=sp.pct;document.getElementById("compOut").textContent=`₹${sp.comp}`;document.getElementById("provOut").textContent=`₹${sp.prov}`;document.getElementById("capOut").textContent=sp.cap>0?`₹${sp.cap}`:"No cap";}
+
+function detectPickupGPS(){
+  if(!navigator.geolocation){alert("GPS support nahi hai.");return;}
+  navigator.geolocation.getCurrentPosition(p=>{document.getElementById("pickupLoc").value=`GPS ${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`;syncRideDispatch();},()=>alert("GPS permission nahi mili."));
+}
+function syncRideDispatch(){
+  const m=document.getElementById("rentalMode").value,v=document.getElementById("rideVeh").value,no=document.getElementById("vehNo").value.trim(),dur=document.getElementById("rentDays").value.trim(),p=document.getElementById("pickupLoc").value.trim()||"Pickup",d=document.getElementById("dropLoc").value.trim()||"Drop";
+  document.getElementById("taskNote").value=`${m} - ${v}${no?" ("+no+")":""}${dur?" ["+dur+"]":""}: ${p} -> ${d}`;
+}
+async function startInstantRide(){
+  syncRideDispatch();
+  const pin=document.getElementById("areaPin").value.trim()||"Local",note=document.getElementById("taskNote").value.trim(),amt=clampRate(document.getElementById("taskAmt").value,60),veh=document.getElementById("rideVeh").value;
+  clearInterval(rideSearchTimer);rideSearchSec=0;activeDispatchId="DSP-"+Date.now();activeRideOtp=String(Math.floor(1000+Math.random()*9000));
+  document.getElementById("radarBox").classList.remove("hidden");document.getElementById("captainCard").classList.add("hidden");
+  document.getElementById("radarDetail").textContent=`${note} • Pin: ${pin} • ₹${amt}`;
+  const reqs=loadJson(K_REQS,[]);reqs.unshift({...buildRecord(),id:activeDispatchId,note:note+" [Live]",otp:activeRideOtp});saveJson(K_REQS,reqs);renderReqs();
+  enqueueSync({type:"dispatch",data:{id:activeDispatchId,veh,note,pin,amt,otp:activeRideOtp,status:"SEARCHING"}});await flushQueue();
+  rideSearchTimer=setInterval(()=>{rideSearchSec++;document.getElementById("radarTimer").textContent=rideSearchSec+"s";},1000);
+}
+async function acceptRideLive(){
+  clearInterval(rideSearchTimer);const p=loadJson(K_PARTNER,{}),cap=p.name||"Partner";
+  document.getElementById("radarTitle").textContent="Partner Matched";document.getElementById("captainCard").classList.remove("hidden");
+  document.getElementById("capName").textContent=cap;document.getElementById("capEta").textContent="~4 min";document.getElementById("rideOtp").textContent=activeRideOtp||"4821";
+  enqueueSync({type:"dispatch_accept",data:{id:activeDispatchId,partner:cap,otp:activeRideOtp}});await flushQueue();
+}
+function cancelRideSearch(){clearInterval(rideSearchTimer);document.getElementById("radarBox").classList.add("hidden");}
+function sendRideRequest(){
+  syncRideDispatch();const pin=document.getElementById("areaPin").value.trim(),note=document.getElementById("taskNote").value.trim(),amt=clampRate(document.getElementById("taskAmt").value,100);
+  submitForApproval();
+  window.open("https://wa.me/?text="+encodeURIComponent(`Ride/Bhada: ${note}\nPin: ${pin||"-"}\nRate: ₹${amt}`),"_blank");
+}
+
+function payCommissionUPI(){
+  const cfg=getCfg();
+  if(!cfg.upi){
+    const bankInfo=cfg.bankAcc?`\nBank: ${cfg.bankAcc} (${cfg.bankIfsc||"IFSC missing"})`:"";
+    alert("Pehle Owner Panel (?owner=1) mein UPI ID daalein."+bankInfo);
+    return;
+  }
+  const amt=clampRate(document.getElementById("taskAmt").value,100),sp=calcSplit(amt,activeTab);
+  location.href=`upi://pay?pa=${encodeURIComponent(cfg.upi)}&pn=${encodeURIComponent(cfg.company)}&am=${sp.comp}&cu=INR`;
+}
+function buildRecord(){
+  const amt=clampRate(document.getElementById("taskAmt").value,100),sp=calcSplit(amt,activeTab),p=loadJson(K_PARTNER,{}),items=getModItems(activeTab);
+  return {id:"AI1-"+Date.now(),ts:new Date().toLocaleString("en-IN"),tab:activeTab,cust:document.getElementById("custName").value.trim(),pin:document.getElementById("areaPin").value.trim(),note:document.getElementById("taskNote").value.trim()||(items[0]?items[0].name:"Service"),partner:p.name||"",amt,pct:sp.pct,comp:sp.comp,prov:sp.prov,status:document.getElementById("payStatus").value,utr:document.getElementById("utrInput").value.trim()};
+}
+function saveRecord(){const r=buildRecord(),logs=loadJson(K_LOGS,[]);logs.unshift(r);saveJson(K_LOGS,logs);enqueueSync({type:"record",data:r});renderModule();renderLogs();flushQueue();}
+function submitForApproval(){const r=buildRecord(),reqs=loadJson(K_REQS,[]);reqs.unshift(r);saveJson(K_REQS,reqs);renderReqs();alert("Request save ho gayi.");}
+function pasteApprovalCode(){const raw=prompt("JSON paste karein:");if(!raw)return;try{const r=JSON.parse(raw),reqs=loadJson(K_REQS,[]);reqs.unshift(r);saveJson(K_REQS,reqs);renderReqs();}catch(_){alert("Invalid JSON");}}
+function approveTopRequest(){const reqs=loadJson(K_REQS,[]);if(!reqs.length)return;const t=reqs.shift();t.status="Verified";saveJson(K_REQS,reqs);const logs=loadJson(K_LOGS,[]);logs.unshift(t);saveJson(K_LOGS,logs);renderReqs();renderModule();renderLogs();}
+function renderReqs(){
+  const reqs=loadJson(K_REQS,[]);
+  document.getElementById("reqCount").textContent=reqs.length;
+  document.getElementById("reqList").innerHTML=reqs.length?reqs.slice(0,5).map(r=>`<div class="row"><span>${esc(r.note)} (₹${r.amt})</span><span>${esc(r.id)}</span></div>`).join(""):"Koi pending request nahi.";
+  const banner=document.getElementById("reqBanner");
+  banner.classList.toggle("hidden",!(ownerUnlocked&&reqs.length));
+  if(reqs.length){
+    document.getElementById("reqBannerTitle").textContent=`${reqs.length} kaam approval ke liye aaya hai`;
+    document.getElementById("reqBannerSub").textContent=`${reqs[0].note} • ₹${reqs[0].amt}`;
+  }
+}
+
+function enqueueSync(item){const q=loadJson(K_QUEUE,[]);q.push(item);saveJson(K_QUEUE,q);updateQueueBadge();}
+function updateQueueBadge(){document.getElementById("queueBadge").textContent=`Queue: ${loadJson(K_QUEUE,[]).length}`;}
+async function flushQueue(){
+  const q=loadJson(K_QUEUE,[]),cfg=getCfg(),st=document.getElementById("syncStatus");
+  if(!q.length){st.textContent="Sync: Up to date";return;}
+  if(!navigator.onLine||(!cfg.sheetUrl&&!(cfg.supaUrl&&cfg.supaKey))){st.textContent=`Sync: ${q.length} local/queued`;return;}
+  const rem=[];
+  for(const item of q){
+    let ok=false;
+    try{
+      if(cfg.supaUrl&&cfg.supaKey){
+        const base=cfg.supaUrl.replace(/\/records\/?$/,""),ep=item.type==="record"?cfg.supaUrl:(base+"/dispatches");
+        const res=await fetch(ep,{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.supaKey,Authorization:"Bearer "+cfg.supaKey,Prefer:"resolution=merge-duplicates"},body:JSON.stringify(item.data)});
+        if(res.ok)ok=true;
+      }
+      if(!ok&&cfg.sheetUrl){
+        await fetch(cfg.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify(item)});
+        ok=true;
+      }
+    }catch(_){}
+    if(!ok)rem.push(item);
+  }
+  saveJson(K_QUEUE,rem);updateQueueBadge();
+  st.textContent=rem.length?`Sync: ${rem.length} pending`:"Sync: Sent";
+}
+async function testSyncConnection(){
+  const cfg=getCfg(),st=document.getElementById("syncStatus");
+  if(cfg.supaUrl&&cfg.supaKey){
+    try{
+      const r=await fetch(cfg.supaUrl+"?limit=1",{headers:{apikey:cfg.supaKey,Authorization:"Bearer "+cfg.supaKey}});
+      st.textContent=r.ok?"Sync: Supabase OK":("Sync: HTTP "+r.status);
+      alert(r.ok?"Supabase connected.":"Supabase error: "+r.status);
+      return;
+    }catch(e){st.textContent="Sync: Supabase fail";alert(e.message);return;}
+  }
+  if(cfg.sheetUrl){
+    try{
+      await fetch(cfg.sheetUrl,{method:"POST",mode:"no-cors",body:JSON.stringify({type:"ping",ts:Date.now()})});
+      st.textContent="Sync: Webhook sent";alert("Webhook ping bhej diya gaya.");
+      return;
+    }catch(e){alert(e.message);return;}
+  }
+  alert("Pehle Supabase ya Sheet Webhook URL daalein.");
+}
+async function pullRemoteLogs(silent){
+  const cfg=getCfg();if(!cfg.supaUrl||!cfg.supaKey){if(!silent)alert("Supabase set nahi hai.");return;}
+  try{const r=await fetch(cfg.supaUrl+"?order=id.desc&limit=50",{headers:{apikey:cfg.supaKey,Authorization:"Bearer "+cfg.supaKey}});const rows=await r.json();if(Array.isArray(rows)&&rows.length){saveJson(K_LOGS,rows);renderLogs();renderModule();if(!silent)alert("Logs updated.");}}catch(e){if(!silent)alert(e.message);}
+}
+function cycleStatus(id){const o=["Pending","UTR Submitted","Verified","Dispute"],logs=loadJson(K_LOGS,[]),r=logs.find(x=>x.id===id);if(!r)return;r.status=o[(o.indexOf(r.status)+1)%o.length];saveJson(K_LOGS,logs);renderLogs();}
+function renderLogs(){
+  const logs=loadJson(K_LOGS,[]),st=document.getElementById("filterStatus").value,q=(document.getElementById("searchLog").value||"").toLowerCase().trim();
+  const list=logs.filter(r=>(st==="ALL"||r.status===st)&&(!q||[r.note,r.utr,r.pin,r.cust].some(v=>String(v||"").toLowerCase().includes(q))));
+  let a=0,c=0,p=0;list.forEach(r=>{a+=+r.amt||0;c+=+r.comp||0;p+=+r.prov||0;});
+  document.getElementById("sumAmt").textContent="₹"+a;document.getElementById("sumCo").textContent="₹"+c;document.getElementById("sumProv").textContent="₹"+p;
+  document.getElementById("logList").innerHTML=list.length?list.slice(0,25).map(r=>`<div class="row" onclick="cycleStatus('${esc(r.id)}')"><div><strong>${esc(r.note)}</strong> <span class="badge">${esc(r.status)}</span></div><b>₹${r.amt}</b></div>`).join(""):"Abhi koi record nahi.";
+}
+function shareReceiptWA(){
+  const logs=loadJson(K_LOGS,[]);if(!logs.length){alert("Pehle record save karein.");return;}
+  const r=logs[0],cfg=getCfg();
+  window.open("https://wa.me/?text="+encodeURIComponent(`${cfg.company}\n${r.note}: ₹${r.amt}\nStatus: ${r.status}${r.utr?"\nUTR: "+r.utr:""}`),"_blank");
+}
+function buildCsv(){
+  const logs=loadJson(K_LOGS,[]),cols=["id","ts","tab","note","amt","pct","comp","prov","status","utr"];
+  return [cols.join(",")].concat(logs.map(r=>cols.map(c=>{const s=String(r[c]??"").replace(/"/g,'""');return `"${s}"`;}).join(","))).join("\n");
+}
+function exportCsv(){navigator.clipboard?.writeText(buildCsv()).then(()=>alert("CSV copied."));}
+function downloadFile(t){const isJ=t==="json",body=isJ?JSON.stringify(fullBackupPayload(),null,2):buildCsv(),u=URL.createObjectURL(new Blob([body],{type:isJ?"application/json":"text/csv"})),a=document.createElement("a");a.href=u;a.download=isJ?"backup.json":"records.csv";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function clearLogs(){if(confirm("Logs clear karne hain?")){saveJson(K_LOGS,[]);renderLogs();renderReqs();renderModule();updateSplit();}}
+
+function openProvider(){const p=loadJson(K_PARTNER,{});document.getElementById("pName").value=p.name||"";document.getElementById("pPhone").value=p.phone||"";document.getElementById("pRate").value=p.rate||"";document.getElementById("providerModal").classList.remove("hidden");}
+function closeProvider(){document.getElementById("providerModal").classList.add("hidden");}
+function savePartner(){const raw=+document.getElementById("pRate").value||0,p={name:document.getElementById("pName").value.trim(),phone:document.getElementById("pPhone").value.trim(),rate:raw>=MIN_RATE?Math.round(raw):0};saveJson(K_PARTNER,p);if(p.rate>=MIN_RATE){document.getElementById("taskAmt").value=p.rate;updateSplit();}document.getElementById("partnerSummary").textContent=p.name?`Partner: ${p.name}`:"Partner: Self-rate ready";closeProvider();}
+
+function openAddJob(){document.getElementById("newJobTab").value=activeTab;renderManageJobs();document.getElementById("addJobModal").classList.remove("hidden");}
+function closeAddJob(){document.getElementById("addJobModal").classList.add("hidden");}
+function renderManageJobs(){const tab=document.getElementById("newJobTab").value,items=getModItems(tab);document.getElementById("manageJobList").innerHTML=items.map(it=>`<div class="row"><span>${esc(it.name)} • ₹${it.rate}</span><button type="button" class="btn btn-d" style="width:auto;margin:0;padding:4px 8px;" onclick="deleteJobItem('${tab}','${it.key}')">Del</button></div>`).join("");}
+function deleteJobItem(tab,key){const h=loadJson(K_HID,emptyArr());h[tab]=h[tab]||[];if(!h[tab].includes(key))h[tab].push(key);saveJson(K_HID,h);renderManageJobs();if(tab===activeTab)renderModule();}
+function addCustomJobsBulk(){
+  const tab=document.getElementById("newJobTab").value,raw=document.getElementById("newJobBulk").value||"",fb=clampRate(document.getElementById("newJobRate").value,250);
+  const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);if(!lines.length)return;
+  const c=loadJson(K_CUSTOM,emptyArr());c[tab]=c[tab]||[];
+  lines.forEach(l=>{const [n,r]=l.split(",");if(n&&n.trim())c[tab].push([n.trim(),clampRate(r,fb)]);});
+  saveJson(K_CUSTOM,c);document.getElementById("newJobBulk").value="";renderManageJobs();if(tab===activeTab)renderModule();closeAddJob();
+}
+
+function openOwner(){document.getElementById("ownerModal").classList.remove("hidden");document.getElementById("pinGate").classList.toggle("hidden",ownerUnlocked);document.getElementById("ownerControls").classList.toggle("hidden",!ownerUnlocked);if(ownerUnlocked)fillOwnerForm();}
+function closeOwner(){document.getElementById("ownerModal").classList.add("hidden");}
+function unlockOwner(){
+  const pin=(document.getElementById("pinInput").value||"").trim(),cfg=getCfg();
+  if(pin===cfg.pin){ownerUnlocked=true;sessionStorage.setItem(K_OWNER_UNLOCK,"1");applyOwnerVisibility();renderReqs();document.getElementById("pinGate").classList.add("hidden");document.getElementById("ownerControls").classList.remove("hidden");fillOwnerForm();}
+  else alert("Galat PIN");
+}
+function updateBankPreview(c){
+  const el=document.getElementById("bankPreview");
+  if(!el)return;
+  const parts=[];
+  if(c.upi)parts.push("UPI: "+c.upi);
+  if(c.bankAcc)parts.push("A/C: "+c.bankAcc);
+  if(c.bankIfsc)parts.push("IFSC: "+c.bankIfsc);
+  el.textContent=parts.length?("Saved: "+parts.join(" • ")):"UPI / Account abhi save nahi hai.";
+}
+function copyBankDetails(){
+  const c=getCfg(),txt=[c.upi&&"UPI: "+c.upi,c.bankAcc&&"A/C: "+c.bankAcc,c.bankIfsc&&"IFSC: "+c.bankIfsc].filter(Boolean).join("\n");
+  if(!txt){alert("Pehle details save karein.");return;}
+  navigator.clipboard?.writeText(txt).then(()=>alert("Copied."));
+}
+function fillOwnerForm(){
+  const c=getCfg();
+  ["rozgar","online","ride","bazaar","delivery","other"].forEach(k=>document.getElementById("ov_"+k).value=c.pct[k]);
+  document.getElementById("maxCap").value=c.cap;document.getElementById("ownerUpi").value=c.upi;document.getElementById("ownerBankAcc").value=c.bankAcc;document.getElementById("ownerBankIfsc").value=c.bankIfsc;document.getElementById("ownerName").value=c.company;document.getElementById("ownerEmail").value=c.email;document.getElementById("remoteCfgUrl").value=c.remoteCfgUrl;document.getElementById("sheetUrl").value=c.sheetUrl;document.getElementById("supaUrl").value=c.supaUrl;document.getElementById("supaKey").value=c.supaKey;
+  [1,2,3].forEach(n=>document.getElementById("pb"+n).classList.toggle("active",c.phase===n));
+  document.getElementById("phaseStatus").textContent=`Phase ${c.phase}`;
+  updateBankPreview(c);
+}
+function setCommPhase(n){const c=getCfg();c.phase=n;c.pct={...COMM_PHASES[n]};setCfg(c);fillOwnerForm();renderModule();updateSplit();}
+function saveManualPct(){const c=getCfg();["rozgar","online","ride","bazaar","delivery","other"].forEach(k=>c.pct[k]=+document.getElementById("ov_"+k).value||0);c.cap=Math.max(0,+document.getElementById("maxCap").value||0);setCfg(c);renderModule();updateSplit();alert("Saved.");}
+function saveSettings(){const c=getCfg();c.upi=document.getElementById("ownerUpi").value.trim();c.bankAcc=document.getElementById("ownerBankAcc").value.trim();c.bankIfsc=document.getElementById("ownerBankIfsc").value.trim().toUpperCase();c.company=document.getElementById("ownerName").value.trim()||"all' no 1 sarvice";c.email=document.getElementById("ownerEmail").value.trim();const np=document.getElementById("newPin").value.trim();if(np)c.pin=np;c.remoteCfgUrl=document.getElementById("remoteCfgUrl").value.trim();c.sheetUrl=document.getElementById("sheetUrl").value.trim();c.supaUrl=document.getElementById("supaUrl").value.trim();c.supaKey=document.getElementById("supaKey").value.trim();setCfg(c);updateBankPreview(c);alert("Saved.");}
+async function fetchRemoteConfig(silent){const c=getCfg();if(!c.remoteCfgUrl)return;try{const r=await fetch(c.remoteCfgUrl),d=await r.json();setCfg({...c,...d,pct:{...c.pct,...(d.pct||{})}});fillOwnerForm();renderModule();updateSplit();if(!silent)alert("Applied.");}catch(e){if(!silent)alert(e.message);}}
+function fullBackupPayload(){return {cfg:getCfg(),logs:loadJson(K_LOGS,[]),reqs:loadJson(K_REQS,[]),partner:loadJson(K_PARTNER,{}),custom:loadJson(K_CUSTOM,emptyArr()),ov:loadJson(K_OV,emptyMap()),hid:loadJson(K_HID,emptyArr())};}
+function exportBackup(){document.getElementById("backupBox").value=JSON.stringify(fullBackupPayload(),null,2);}
+function importBackup(){try{const d=JSON.parse(document.getElementById("backupBox").value);if(d.cfg)setCfg(d.cfg);if(Array.isArray(d.logs))saveJson(K_LOGS,d.logs);if(Array.isArray(d.reqs))saveJson(K_REQS,d.reqs);if(d.partner)saveJson(K_PARTNER,d.partner);if(d.custom)saveJson(K_CUSTOM,d.custom);if(d.ov)saveJson(K_OV,d.ov);if(d.hid)saveJson(K_HID,d.hid);renderLogs();renderReqs();renderModule();updateSplit();alert("Restored.");}catch(_){alert("Invalid JSON");}}
+
+function openLaunch(){const chk=loadJson(K_CHK,{});document.getElementById("launchChecks").innerHTML=LAUNCH_ITEMS.map((t,i)=>`<label class="chk"><input type="checkbox" ${chk[i]?"checked":""} onchange="toggleChk(${i},this.checked)"><span>${esc(t)}</span></label>`).join("");showPwaTpl(activeTplKey);document.getElementById("launchModal").classList.remove("hidden");}
+function closeLaunch(){document.getElementById("launchModal").classList.add("hidden");}
+function toggleChk(i,v){const c=loadJson(K_CHK,{});c[i]=v;saveJson(K_CHK,c);}
+function getTplMap(){
+  return {
+    manifest:{name:"manifest.json",mime:"application/json",text:JSON.stringify({name:"all' no 1 sarvice",short_name:"AI1",start_url:".",display:"standalone",theme_color:"#0b57d0"},null,2)},
+    sw:{name:"sw.js",mime:"application/javascript",text:"const C='ai1-v65';self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).then(r=>{const copy=r.clone();caches.open(C).then(c=>c.put(e.request,copy)).catch(()=>{});return r;}).catch(()=>caches.match(e.request))));"},
+    assetlinks:{name:"assetlinks.json",mime:"application/json",text:JSON.stringify([{relation:["delegate_permission/common.handle_all_urls"],target:{namespace:"android_app",package_name:"com.allindiano1.app",sha256_cert_fingerprints:["REPLACE"]}}],null,2)}
+  };
+}
+function showPwaTpl(k){activeTplKey=k;const t=getTplMap()[k];document.getElementById("pwaTplBox").value=t?t.text:"";}
+function copyPwaTpl(){const v=document.getElementById("pwaTplBox").value;if(v)navigator.clipboard?.writeText(v).then(()=>alert("Copied."));}
+function downloadPwaTpl(){const t=getTplMap()[activeTplKey];if(!t)return;const u=URL.createObjectURL(new Blob([t.text],{type:t.mime})),a=document.createElement("a");a.href=u;a.download=t.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+
+function openLegal(){document.getElementById("legalModal").classList.remove("hidden");}
+function nextJoke(){jokeIdx++;renderModule();}
+function updateNet(){document.getElementById("netStatus").textContent="Status: "+(navigator.onLine?"Online":"Offline");}
+
+window.addEventListener("online",()=>{updateNet();flushQueue();});
+window.addEventListener("offline",updateNet);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").classList.remove("hidden");});
+async function installPWA(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;document.getElementById("installBtn").classList.add("hidden");}
+
+(function init(){
+  ownerUnlocked = isOwnerQuery() || sessionStorage.getItem(K_OWNER_UNLOCK) === "1";
+  applyOwnerVisibility();
+  updateNet();updateQueueBadge();
+  renderModule();renderReqs();renderLogs();updateSplit();
+  if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
+  flushQueue();
+  if(isOwnerQuery()) openOwner();
+})();
+</script>
+</body>
+</html>
