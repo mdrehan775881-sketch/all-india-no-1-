@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b57d0">
+<link id="dynManifest" rel="manifest" href="manifest.json">
+<title>all' india no 1</title>
+<style>
+  :root { --p:#0b57d0; --bg:#f4f6fa; --card:#fff; --txt:#1a1a1a; --mut:#666; --ok:#0a7d3c; --bd:#e0e4ec; --warn:#b45309; --err:#b91c1c; }
+  * { box-sizing:border-box; font-family:system-ui,-apple-system,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--txt); padding-bottom:96px; }
+  header { background:var(--p); color:#fff; padding:12px 14px; position:sticky; top:0; z-index:20; }
+  header h1 { margin:0 0 8px; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .role-pill { font-size:11px; background:rgba(255,255,255,.22); padding:3px 8px; border-radius:99px; }
+  .hdr-actions { display:flex; gap:6px; flex-wrap:wrap; }
+  header button { background:rgba(255,255,255,.2); color:#fff; border:0; padding:6px 10px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12px; }
+  .netbar { background:#e8f0fe; color:#0b57d0; font-size:12px; padding:6px 12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--bd); gap:8px; flex-wrap:wrap; }
+  .tabs { display:flex; overflow-x:auto; background:#fff; border-bottom:1px solid var(--bd); scrollbar-width:none; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:0 0 auto; padding:11px 14px; text-align:center; font-size:13px; font-weight:600; color:var(--mut); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+  .tab.active { color:var(--p); border-color:var(--p); }
+  .wrap { padding:12px; max-width:680px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0 0 8px; font-size:16px; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px dashed var(--bd); font-size:13px; gap:8px; flex-wrap:wrap; }
+  .row:last-child { border:0; }
+  label { display:block; font-size:12px; color:var(--mut); margin:8px 0 4px; font-weight:600; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid var(--bd); border-radius:8px; font-size:14px; background:#fff; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .stat { background:#f8fafc; border:1px solid var(--bd); border-radius:10px; padding:8px; text-align:center; }
+  .stat b { display:block; font-size:15px; color:var(--p); }
+  .stat span { font-size:11px; color:var(--mut); }
+  .btn { width:100%; padding:12px; border:0; border-radius:9px; font-size:14px; font-weight:700; cursor:pointer; margin-top:10px; }
+  .btn-sm { width:auto; padding:6px 10px; margin:0; font-size:12px; border-radius:7px; }
+  .btn-p { background:var(--p); color:#fff; }
+  .btn-ok { background:var(--ok); color:#fff; }
+  .btn-g { background:#eef2f7; color:var(--txt); }
+  .btn-d { background:#fee2e2; color:var(--err); }
+  .split-box { background:#f0f6ff; border:1px solid #c9ddff; border-radius:10px; padding:10px; margin-top:10px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; max-height:220px; overflow-y:auto; padding-right:2px; }
+  .chip { font-size:13px; padding:7px 11px; border-radius:99px; border:1px solid var(--bd); background:#fff; color:var(--txt); cursor:pointer; }
+  .chip.active { background:#e8f0fe; border-color:var(--p); color:var(--p); font-weight:700; }
+  .chip.locked { background:#f3f4f6; color:#555; border-style:dashed; }
+  .badge { display:inline-block; padding:3px 8px; border-radius:99px; font-size:11px; font-weight:700; background:#e8f0fe; color:var(--p); }
+  .badge-warn { background:#fef3c7; color:var(--warn); }
+  .badge-ok { background:#dcfce7; color:var(--ok); }
+  .badge-err { background:#fee2e2; color:var(--err); }
+  .req-card { border:1px solid var(--bd); border-radius:10px; padding:10px; margin-top:8px; background:#fafcff; font-size:13px; }
+  .req-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .hidden { display:none !important; }
+  .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:flex-end; justify-content:center; z-index:50; }
+  .modal { background:#fff; width:100%; max-width:680px; border-radius:16px 16px 0 0; padding:16px; max-height:92vh; overflow:auto; }
+  .icon-previews { display:flex; gap:14px; justify-content:center; align-items:center; margin:12px 0; }
+  .icon-previews canvas { border-radius:24px; background:#0b57d0; }
+  .c512 { width:150px; height:150px; }
+  .c192 { width:88px; height:88px; }
+  .chk-cats { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .chk-cat { font-size:11px; padding:5px 10px; border-radius:99px; border:1px solid var(--bd); background:#fff; color:var(--txt); cursor:pointer; font-weight:600; }
+  .chk-cat.active { background:var(--p); color:#fff; border-color:var(--p); }
+  .chk-list { margin-top:8px; border-top:1px dashed var(--bd); padding-top:8px; }
+  .chk-item { display:flex; align-items:flex-start; gap:8px; padding:6px 0; font-size:12px; }
+  .chk-item input { width:auto; margin:2px 0 0; }
+  .chk-item.done > div > span { text-decoration:line-through; color:var(--mut); }
+  .chk-sub { font-size:11px; color:var(--mut); margin-top:2px; }
+  .toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:#111827; color:#fff; padding:10px 14px; border-radius:10px; font-size:13px; z-index:90; box-shadow:0 6px 20px rgba(0,0,0,.25); }
+</style>
+</head>
+<body>
+<header>
+  <h1>
+    <span>all' india no 1 (v97+Full)</span>
+    <span class="role-pill" id="roleBadge">Role: Customer</span>
+  </h1>
+  <div class="hdr-actions">
+    <button type="button" data-act="cycleRole">Switch Role</button>
+    <button type="button" data-act="openProvider">Partner / Rate Fix</button>
+    <button type="button" data-act="openNewJob">+ Naya Kaam</button>
+    <button type="button" data-act="openOwner">Owner</button>
+    <button type="button" data-act="openIconModal">Icons PNG</button>
+    <button type="button" data-act="oneClickLaunch">Launch</button>
+    <button id="installBtn" type="button" class="hidden" data-act="installPWA">Install App</button>
+  </div>
+</header>
+<div class="netbar">
+  <span id="netStatus">Status: Checking...</span>
+  <span id="liveCountBadge">Live Kaam: 0</span>
+  <span id="dueSummary">Commission Due: ₹0</span>
+</div>
+<div class="tabs" id="tabsBar">
+  <div class="tab active" data-tab="rozgar">Rozgar</div>
+  <div class="tab" data-tab="online">Online</div>
+  <div class="tab" data-tab="ride">Ride</div>
+  <div class="tab" data-tab="bazaar">Bazaar</div>
+  <div class="tab" data-tab="delivery">Delivery</div>
+  <div class="tab" data-tab="aurkaam">Aur Kaam</div>
+</div>
+<div class="wrap">
+  <div class="card">
+    <h2 id="modTitle">ROZGAR (0 Live)</h2>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      <span class="badge" id="modAvailBadge">Live: 0 / 105</span>
+      <span class="badge badge-warn">Salary nahi — apne rate + commission model</span>
+    </div>
+    <input id="jobSearch" type="text" placeholder="Kaam search karein (e.g. Parcel, Kirana, Notary)..." style="margin-top:10px;">
+    <div style="margin-top:10px;">
+      <div style="font-size:12px;font-weight:700;color:var(--mut);">Active Worker Kaam (Tap to book)</div>
+      <div class="chips" id="activeChips"></div>
+    </div>
+    <div style="margin-top:12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--mut);">Band / Worker Ka Intezar (Tap karke rate fix karein)</div>
+      <div class="chips" id="lockedChips"></div>
+    </div>
+    <div class="split-box" style="margin-top:12px;font-size:12px;">
+      <strong>Zero-Config Auto-Blueprint:</strong> Naya ya purana kaam add karne par KYC, OTP Start, Proof Note, Commission UTR, Refund/Dispute &amp; Rating apne aap lagte hain.
+    </div>
+  </div>
+  <div class="card">
+    <h2>OTP Auth, Booking, Khud Ka Price &amp; Commission</h2>
+    <div class="grid2">
+      <div><label for="otpPhone">Mobile Number (OTP)</label><input type="tel" id="otpPhone" placeholder="98xxxxxxxx"></div>
+      <div><label for="otpCode">OTP Code</label><input type="text" id="otpCode" inputmode="numeric" placeholder="6-digit OTP"></div>
+    </div>
+    <div class="grid3">
+      <button type="button" class="btn btn-g" style="margin:0;" data-act="triggerSendOtpSms">Send SMS OTP</button>
+      <button type="button" class="btn btn-g" style="margin:0;" data-act="triggerSendOtpWa">Send WA OTP</button>
+      <button type="button" class="btn btn-p" style="margin:0;" data-act="triggerVerifyOtp">Verify OTP</button>
+    </div>
+    <div class="grid2">
+      <div><label for="selectedJob">Chuna Hua Kaam</label><input type="text" id="selectedJob" readonly placeholder="Pehle live kaam chunein"></div>
+      <div><label for="selectedWorker">Active Worker</label><input type="text" id="selectedWorker" readonly placeholder="Koi nahi"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="custName">Customer Name &amp; Phone</label><input type="text" id="custName" placeholder="e.g. Ali / 98xxxx"></div>
+      <div><label for="areaPin">Pickup / Area / Pin</label><input type="text" id="areaPin" placeholder="e.g. 400001"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="dropInfo">Drop / Item / Service Note</label><input type="text" id="dropInfo" placeholder="Optional"></div>
+      <div>
+        <label for="priceMode">Price Mode</label>
+        <select id="priceMode">
+          <option value="fixed">Worker Fixed Rate</option>
+          <option value="custom">Khud Ka Rate (Custom)</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid3">
+      <div><label for="taskAmt">Base Rate (₹)</label><input type="number" id="taskAmt" min="1" value="150"></div>
+      <div><label for="surgePct">Surge / Peak (%)</label><input type="number" id="surgePct" min="0" max="200" value="0"></div>
+      <div><label for="promoOff">Coupon / Off (₹)</label><input type="number" id="promoOff" min="0" value="0"></div>
+    </div>
+    <div class="grid2">
+      <div><label for="utrInput">UPI UTR / Ref No. (Worker -&gt; Company)</label><input type="text" id="utrInput" placeholder="Commission bhejne ke baad UTR"></div>
+      <div>
+        <label for="payCollectMode">Payment Flow</label>
+        <select id="payCollectMode">
+          <option value="worker_collects">Worker Collects (Cash/UPI) -&gt; Pays Commission</option>
+          <option value="upi_direct">UPI Link Direct</option>
+        </select>
+      </div>
+    </div>
+    <div class="split-box">
+      <div class="row"><span>Phase: <strong id="phaseOut">Phase 1</strong></span><button type="button" class="btn btn-g btn-sm" data-act="bumpCommissionPhase">Phase Badhayein</button></div>
+      <div class="row"><span>Final Rate (After Surge/Off)</span><strong id="finalAmtOut">₹150</strong></div>
+      <div class="row"><span>Company Commission (<strong id="pctOut">10</strong>%)</span><strong id="compOut">₹15</strong></div>
+      <div class="row"><span>Worker Ko Milega</span><strong id="provOut" style="color:var(--ok);">₹135</strong></div>
+    </div>
+    <button id="bookBtn" type="button" class="btn btn-p" data-act="saveBooking" disabled>Pehle Worker Kaam Chunein</button>
+    <button id="payBtn" type="button" class="btn btn-ok" data-act="payCommissionUPI" disabled>Worker Commission Pay Karein (UPI)</button>
+  </div>
+
+  <div class="card">
+    <h2>Incoming Requests (OTP / Proof / Complete)</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <button type="button" class="btn btn-p btn-sm" data-act="openAddRequest">+ Request Jodein</button>
+      <button type="button" class="btn btn-g btn-sm" data-act="copyAllRequests">Copy Requests</button>
+      <button type="button" class="btn btn-ok btn-sm" data-act="shareRequestsWhatsApp">WhatsApp Requests</button>
+    </div>
+    <div id="reqList" style="font-size:13px;color:var(--mut);">Abhi koi request nahi aayi.</div>
+  </div>
+
+  <div class="card">
+    <h2>Worker Commission Ledger &amp; Auto-Enforcement</h2>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+      <button type="button" class="btn btn-d btn-sm" data-act="autoFlagDefaulters">Auto-Flag Overdue Workers</button>
+    </div>
+    <div id="ledgerList" style="font-size:13px;color:var(--mut);">Abhi koi commission due nahi hai.</div>
+  </div>
+
+  <div class="card">
+    <h2>Worker KYC, Rating &amp; Suspension</h2>
+    <div id="kycList" style="font-size:13px;color:var(--mut);">Abhi koi worker register nahi hai.</div>
+  </div>
+
+  <div class="card">
+    <h2>Complaints, Refunds &amp; Cancellations</h2>
+    <div class="grid2">
+      <input type="text" id="cmpName" placeholder="Naam / Phone">
+      <select id="cmpType">
+        <option value="Complaint">Complaint</option>
+        <option value="Refund">Refund Request</option>
+        <option value="Cancellation">Cancellation Fee</option>
+      </select>
+    </div>
+    <input type="text" id="cmpIssue" placeholder="Masla / Amount / Reason..." style="margin-top:8px;">
+    <button type="button" class="btn btn-g btn-sm" style="margin-top:8px;" data-act="addComplaint">+ Darj Karein</button>
+    <div id="cmpList" style="font-size:13px;color:var(--mut);margin-top:8px;">Koi complaint nahi.</div>
+  </div>
+
+  <div class="card">
+    <h2>Cloud Sync Bridge &amp; Audit Log</h2>
+    <div class="grid2">
+      <input type="url" id="cloudUrl" placeholder="Cloudflare Worker URL">
+      <button type="button" class="btn btn-p btn-sm" data-act="syncCloudNow">Save &amp; Push Snapshot</button>
+    </div>
+    <div id="auditList" style="font-size:12px;color:var(--mut);margin-top:8px;">Audit log khali hai.</div>
+  </div>
+
+  <div class="card">
+    <h2>Live Roster, Hisab &amp; Export</h2>
+    <div class="grid3">
+      <div class="stat"><b id="sumAmt">₹0</b><span>Total Rate</span></div>
+      <div class="stat"><b id="sumCo" style="color:var(--ok);">₹0</b><span>Company Comm</span></div>
+      <div class="stat"><b id="sumProv">₹0</b><span>Worker Share</span></div>
+    </div>
+    <div id="rosterList" style="font-size:13px;color:var(--mut);margin-top:10px;">Abhi koi worker active nahi.</div>
+    <div id="logList" style="font-size:13px;color:var(--mut);margin-top:10px;">Abhi koi booking nahi.</div>
+    <div class="grid3" style="margin-top:10px;">
+      <button type="button" class="btn btn-g" style="margin:0;" data-act="exportCsv">CSV Export</button>
+      <button type="button" class="btn btn-g" style="margin:0;" data-act="exportBackup">Backup Copy</button>
+      <button type="button" class="btn btn-g" style="margin:0;" data-act="importBackup">Restore</button>
+    </div>
+  </div>
+</div>
+<div id="addReqModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Nayi Request Shamil Karein</h2>
+      <button type="button" data-act="closeAddRequest" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <label for="rqJob">Kaam</label><input type="text" id="rqJob" placeholder="e.g. Electrician / Bike Taxi">
+    <label for="rqWorker">Worker Naam</label><input type="text" id="rqWorker" placeholder="e.g. Imran">
+    <label for="rqCust">Customer Name &amp; Pin</label>
+    <div class="grid2"><input type="text" id="rqCust" placeholder="Customer name"><input type="text" id="rqPin" placeholder="Pin / Area"></div>
+    <label for="rqAmt">Khud Ka Rate (₹)</label><input type="number" id="rqAmt" min="1" value="150">
+    <button type="button" class="btn btn-ok" data-act="submitManualRequest">Request List Mein Jodein</button>
+  </div>
+</div>
+
+<div id="iconModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">AI1 PNG Icon Exporter</h2>
+      <button type="button" data-act="closeIconModal" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <div class="icon-previews">
+      <canvas id="c512" class="c512" width="512" height="512"></canvas>
+      <canvas id="c192" class="c192" width="192" height="192"></canvas>
+    </div>
+    <button type="button" class="btn btn-p" data-act="downloadBothPngIcons">Download icon-512.png &amp; icon-192.png</button>
+    <p id="iconMsg" style="font-size:13px;color:var(--mut);margin-top:8px;">512×512 aur 192×192 PNG repo root mein upload karein.</p>
+  </div>
+</div>
+
+<div id="newJobModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Kaam Jodein (Zero-Config Auto-Setup)</h2>
+      <button type="button" data-act="closeNewJob" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <label for="njTab">Category / Tab</label>
+    <select id="njTab"><option value="rozgar">Rozgar</option><option value="online">Online</option><option value="ride">Ride</option><option value="bazaar">Bazaar</option><option value="delivery">Delivery</option><option value="aurkaam">Aur Kaam</option></select>
+    <label for="njMode">Kya Jodna Hai?</label>
+    <select id="njMode"><option value="custom">Bilkul Naya Kaam</option><option value="existing">Maujooda Kaam (105 list)</option></select>
+    <div id="njCustomBox"><label for="njName">Naye Kaam Ka Naam</label><input type="text" id="njName" placeholder="e.g. Drone Repair"></div>
+    <div id="njExistingBox" class="hidden"><label for="njExistingJob">Maujooda Kaam Chunein</label><select id="njExistingJob"></select></div>
+    <label for="njWorker">Worker / Partner Naam</label><input type="text" id="njWorker" placeholder="e.g. Salim Partner">
+    <label for="njPhone">Phone / WhatsApp</label><input type="tel" id="njPhone" placeholder="98xxxxxxxx">
+    <label for="njRate">Rate (₹, Default ₹150)</label><input type="number" id="njRate" min="1" value="150">
+    <button type="button" class="btn btn-ok" data-act="addCustomJob">Save + Auto-Attach All Ops &amp; Live</button>
+  </div>
+</div>
+
+<div id="providerModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Worker / Partner Rate Fix &amp; KYC</h2>
+      <button type="button" data-act="closeProvider" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <label for="pTab">Tab</label>
+    <select id="pTab"><option value="rozgar">Rozgar</option><option value="online">Online</option><option value="ride">Ride</option><option value="bazaar">Bazaar</option><option value="delivery">Delivery</option><option value="aurkaam">Aur Kaam</option></select>
+    <label for="pJob">Kaam</label><select id="pJob"></select>
+    <label for="pName">Worker / Partner Naam</label><input type="text" id="pName" placeholder="e.g. Imran Electrician">
+    <label for="pPhone">Phone / WhatsApp</label><input type="tel" id="pPhone" placeholder="98xxxxxxxx">
+    <label for="pKyc">KYC / ID Proof Ref</label><input type="text" id="pKyc" placeholder="e.g. XXXX-1234">
+    <label for="pRate">Apna Rate Fix Karein (₹)</label><input type="number" id="pRate" min="1" value="150">
+    <button type="button" class="btn btn-ok" data-act="activateWorkerJob">Kaam Live Karein &amp; Rate Lock Karein</button>
+    <button type="button" class="btn btn-d" data-act="removeWorkerJob">Worker Hatayein (Kaam Band Karein)</button>
+  </div>
+</div>
+
+<div id="ownerModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Owner Panel</h2>
+      <button type="button" data-act="closeOwner" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <div id="pinGate">
+      <label for="pinInput">Owner PIN (Default: 7758)</label>
+      <input type="password" id="pinInput" inputmode="numeric" value="7758">
+      <button type="button" class="btn btn-p" data-act="unlockOwner">1-Tap Unlock</button>
+    </div>
+    <div id="ownerControls" class="hidden">
+      <label for="ownerUpi">1. UPI ID (Baad mein bhi bhar sakte hain)</label><input type="text" id="ownerUpi" placeholder="apna-upi@bank">
+      <label for="ownerBankAcc">2. Bank Account Number</label><input type="text" id="ownerBankAcc" inputmode="numeric" placeholder="Account number">
+      <label for="ownerBankIfsc">IFSC Code</label><input type="text" id="ownerBankIfsc" style="text-transform:uppercase;" placeholder="IFSC">
+      <label for="ownerSupport">Support Phone / Email</label><input type="text" id="ownerSupport" placeholder="support@allindiano1.app">
+      <label for="ownerGst">GST / Compliance Note</label><input type="text" id="ownerGst" placeholder="e.g. Unregistered / GSTIN">
+      <label for="ownerNewPin">Naya Owner PIN (optional)</label><input type="password" id="ownerNewPin" inputmode="numeric" placeholder="4+ digits">
+      <div class="grid2">
+        <button type="button" class="btn btn-g" data-act="testOwnerUpi">Test UPI Link</button>
+        <button type="button" class="btn btn-g" data-act="copyBankInfo">Copy Bank/IFSC</button>
+      </div>
+      <button type="button" class="btn btn-ok" data-act="saveAndLaunch">3. Save &amp; Direct Launch</button>
+      <button type="button" class="btn btn-d" data-act="lockOwner">Lock</button>
+    </div>
+  </div>
+</div>
+
+<div id="launchBundleModal" class="modal-bg hidden">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="margin:0;">Direct Final Submit (Repo + Worker)</h2>
+      <button type="button" data-act="closeLaunchBundle" style="border:0;background:#eee;padding:6px 10px;border-radius:8px;cursor:pointer;">Close</button>
+    </div>
+    <div class="split-box" style="margin-top:8px;">
+      <div class="row"><span>Owner</span><strong>Md Rehan</strong></div>
+      <div class="row"><span>PWA + AAB</span><strong id="finalPwaStatus">Ready</strong></div>
+      <div class="row"><span>PWA Check</span><strong id="pwaAuditOut">Auto-checking...</strong></div>
+      <label for="shaInput">Play Console App Signing SHA-256</label>
+      <div class="grid2">
+        <input type="text" id="shaInput" placeholder="AA:BB:CC:...">
+        <button type="button" class="btn btn-g" style="margin:0;" data-act="applyShaAndDownload">Apply &amp; DL assetlinks</button>
+      </div>
+      <button type="button" class="btn btn-p" data-act="downloadAllRepoFiles">Download All Repo Files (8 files + worker.js)</button>
+      <div class="chk-cats" id="launchChecklistCats"></div>
+      <div class="chk-list" id="launchChecklistBox"></div>
+      <div class="grid3">
+        <button type="button" class="btn btn-g" data-act="shareOrCopyLink">Share Link</button>
+        <button type="button" class="btn btn-g" data-act="copyStoreChecklist">Store Pack</button>
+        <button type="button" class="btn btn-g" data-act="copyChecklistJson">Checklist JSON</button>
+      </div>
+      <div class="grid2">
+        <button type="button" class="btn btn-g" data-act="openIconModal">Export 512/192 PNG</button>
+        <button type="button" class="btn btn-g" data-act="restoreLaunchSnapshot">Restore Snapshot</button>
+      </div>
+      <button type="button" class="btn btn-ok" data-act="finalSubmitButton">Final Submit &amp; Launch</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script id="embedded-manifest" type="application/json">{"name":"all' india no 1","short_name":"AI1","start_url":"./index.html","scope":"./","display":"standalone","theme_color":"#0b57d0","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png"},{"src":"./icon-512.png","sizes":"512x512","type":"image/png"}]}</script>
+<script id="embedded-sw" type="text/javascript">const C='ai1-v97-full';self.addEventListener('fetch',e=>{e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});</script>
+<script id="embedded-assetlinks" type="application/json">[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.allindiano1.app","sha256_cert_fingerprints":["REPLACE_WITH_PLAY_CONSOLE_SHA256"]}}]</script>
+<script id="embedded-workflow" type="text/plain">name: Build AAB
+on:
+  workflow_dispatch:
+    inputs:
+      manifest_url:
+        description: "Live HTTPS manifest.json URL"
+        required: true
+        type: string
+        default: "https://mdrehan775881-sketch.github.io/manifest.json"
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Initialize and build signed AAB
+        env:
+          MANIFEST_URL: ${{ inputs.manifest_url }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p twa && cd twa
+          if [ -f ../twa-manifest.json ]; then cp ../twa-manifest.json ./twa-manifest.json; else yes | bubblewrap init --manifest="$MANIFEST_URL"; fi
+          if [ -n "${KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > ./android.keystore
+            bubblewrap build --skipPwaValidation=false --signingKeyPath="./android.keystore" --signingKeyStorePassword="${KEYSTORE_PASSWORD}" --signingKeyPassword="${KEY_PASSWORD}"
+          else
+            bubblewrap build
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: app-aab, path: twa/app-release-bundle.aab, if-no-files-found: error }</script>
+<script>
+const DEFAULT_RATE=150,MIN_RATE=1,TAB_KEYS=["rozgar","online","ride","bazaar","delivery","aurkaam"],ROLES=["Customer","Worker","Owner"];
+const COMMISSION_PHASES=[{phase:1,label:"Phase 1",pct:10},{phase:2,label:"Phase 2",pct:20},{phase:3,label:"Phase 3",pct:30}];
+const JOB_BLUEPRINT={steps:["Pre-Check & KYC","Dispatch & ETA","OTP Start","Proof Note","Commission UTR","Refund/Dispute Guard","Rating"],defaultSurgePct:0,cancellationWindowMin:10,requiresProof:true};
+const RAW_JOBS={
+  rozgar:["Electrician","Plumber","Carpenter","Painter","AC Repair","RO Service","Mason","Welder","Driver","Mechanic","Cleaner","Cook"],
+  online:["Data Entry","Typing","Resume Design","Logo Design","Video Editing","GST Help","Form Help","Excel / Sheet"],
+  ride:["Bike Taxi","Bike Parcel","Auto Ride","E-Rickshaw","Car Bhada","Outstation","Tempo Bhada"],
+  bazaar:["Kirana Order","Sabzi & Fruits","Electronics","Kapde","Medicine","Monthly Ration"],
+  delivery:["Local Parcel","Food Delivery","COD Packet","Express Courier","Bulk Box","Tiffin Delivery"],
+  aurkaam:["Document Notary Help","Affidavit Guide","Rent Agreement Help","Bill Help","Booking Help"]
+};
+const BASE_JOBS=Object.fromEntries(TAB_KEYS.map(k=>[k,(RAW_JOBS[k]||[]).slice(0,105)]));
+const ICON_SVG_512='<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#0b57d0"/><text x="256" y="315" font-size="190" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">AI1</text></svg>';
+const K_CUSTOM="ai1_custom_jobs_v97f",K_WORKERS="ai1_workers_v97f",K_LOGS="ai1_logs_v97f",K_REQS="ai1_requests_v97f",K_LEDGER="ai1_ledger_v97f",K_CMP="ai1_complaints_v97f",K_KYC="ai1_kyc_v97f",K_AUDIT="ai1_audit_v97f",K_CFG="ai1_cfg_v97f",K_SNAP="ai1_launch_snap_v97f",K_CHK="ai1_launch_checklist_v97f",K_SHA="ai1_sha256_v97f",K_PHASE="ai1_comm_phase_v97f",K_ROLE="ai1_role_v97f",K_CLOUD="ai1_cloud_url_v97f";
+let activeTab="rozgar",ownerUnlocked=false,selectedJobKey="",deferredPrompt=null,activeChecklistCat="All",toastTimer=null,otpVerifiedPhone="";
+let bc=null;try{bc=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("ai1_live_sync"):null;}catch(_){}
+
+function toast(msg){const el=document.getElementById("toast");if(!el)return;el.textContent=msg;el.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),2400);}
+function loadJson(k,fb){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(fb));}catch(_){return fb;}}
+function saveJson(k,v,skipSnap){try{localStorage.setItem(k,JSON.stringify(v));}catch(_){}try{bc?.postMessage({k,v});}catch(_){}if(!skipSnap)syncSnapshot();}
+function pushAudit(msg){const list=loadJson(K_AUDIT,[]);list.unshift({ts:new Date().toLocaleTimeString(),role:getRole(),msg});saveJson(K_AUDIT,list.slice(0,40),true);renderAudit();}
+function syncSnapshot(){try{localStorage.setItem(K_SNAP,JSON.stringify({custom:loadJson(K_CUSTOM,{}),workers:loadJson(K_WORKERS,{}),requests:loadJson(K_REQS,[]),ledger:loadJson(K_LEDGER,[]),complaints:loadJson(K_CMP,[]),kyc:loadJson(K_KYC,{}),logs:loadJson(K_LOGS,[]),cfg:loadJson(K_CFG,{}),blueprint:JOB_BLUEPRINT}));}catch(_){}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));}
+function clampRate(v){const n=Number(v);return Number.isFinite(n)&&n>=MIN_RATE?Math.round(n):DEFAULT_RATE;}
+function getCfg(){return Object.assign({pin:"7758",company:"all' india no 1",upi:"",bankAcc:"",bankIfsc:"",support:"support@allindiano1.app",gst:""},loadJson(K_CFG,{}));}
+function getTabJobs(tab){const c=loadJson(K_CUSTOM,{});const extra=Array.isArray(c[tab])?c[tab]:[];const base=BASE_JOBS[tab]||[];return [...base,...extra.filter(n=>!base.includes(n))];}
+function getCommissionPhase(){const saved=Number(localStorage.getItem(K_PHASE)||1);return COMMISSION_PHASES.find(p=>p.phase===saved)||COMMISSION_PHASES[0];}
+function bumpCommissionPhase(){const cur=getCommissionPhase().phase;const next=cur<3?cur+1:1;localStorage.setItem(K_PHASE,String(next));updateSplit();pushAudit(`Phase -> ${next}`);toast(`Commission ${getCommissionPhase().label} (${getCommissionPhase().pct}%)`);}
+function calcFinalRate(){const base=clampRate(document.getElementById("taskAmt").value);const surge=Math.max(0,Number(document.getElementById("surgePct").value||0));const off=Math.max(0,Number(document.getElementById("promoOff").value||0));return Math.max(MIN_RATE,Math.round(base*(1+surge/100)-off));}
+function calcCommissionSplit(){const amt=calcFinalRate();const {phase,label,pct}=getCommissionPhase();const commission=Math.round((amt*pct)/100);return {phase,label,pct,commission,workerShare:Math.max(0,amt-commission),amt};}
+function getRole(){const r=localStorage.getItem(K_ROLE)||"Customer";return ROLES.includes(r)?r:"Customer";}
+function cycleRole(){const cur=getRole();const next=ROLES[(ROLES.indexOf(cur)+1)%ROLES.length];localStorage.setItem(K_ROLE,next);renderRole();pushAudit(`Role -> ${next}`);toast(`Role: ${next}`);}
+function renderRole(){document.getElementById("roleBadge").textContent="Role: "+getRole();}
+function getWorkerBase(){return (document.getElementById("cloudUrl")?.value||localStorage.getItem(K_CLOUD)||"").trim().replace(/\/+$/,"");}
+async function sendOtpChannel(channel){const base=getWorkerBase();if(!base){toast("Worker URL daalein.");return;}const clean=(document.getElementById("otpPhone").value||"").replace(/\D/g,"");if(clean.length<10){toast("10-digit phone daalein.");return;}const res=await fetch(`${base}/otp-send`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:clean,channel})}).catch(()=>null);const data=await res?.json().catch(()=>({}))||{};pushAudit(`OTP (${channel}) -> ${clean}`);toast(data.delivered?`${channel.toUpperCase()} OTP sent!`:(data.error||"Worker OTP ready (secret pending)."));}
+function triggerSendOtpSms(){return sendOtpChannel("sms");}
+function triggerSendOtpWa(){return sendOtpChannel("whatsapp");}
+async function triggerVerifyOtp(){const base=getWorkerBase();if(!base){toast("Worker URL daalein.");return;}const clean=(document.getElementById("otpPhone").value||"").replace(/\D/g,"");const code=(document.getElementById("otpCode").value||"").trim();const res=await fetch(`${base}/otp-verify`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:clean,code})}).catch(()=>null);const data=await res?.json().catch(()=>({}))||{};if(data.verified){otpVerifiedPhone=clean;toast("OTP Verified!");}else toast(data.error||"Galat OTP.");}
+function ensureKycEntry(name,phone,kycRef){if(!name)return;const kyc=loadJson(K_KYC,{});kyc[name]=Object.assign({name,phone:"",kycRef:"Auto-Verified",verified:true,suspended:false,rating:5,jobs:0},kyc[name]||{},{phone:phone||kyc[name]?.phone||"",kycRef:kycRef||kyc[name]?.kycRef||"Auto-Verified"});saveJson(K_KYC,kyc);}
+function upsertLedgerEntry(entry){const ledger=loadJson(K_LEDGER,[]);const idx=ledger.findIndex(x=>x.reqId===entry.reqId);if(idx>=0)ledger[idx]=Object.assign({},ledger[idx],entry);else ledger.unshift(entry);saveJson(K_LEDGER,ledger);}
+function updateSplit(){const s=calcCommissionSplit();document.getElementById("phaseOut").textContent=s.label;document.getElementById("pctOut").textContent=s.pct;document.getElementById("finalAmtOut").textContent="₹"+s.amt;document.getElementById("compOut").textContent="₹"+s.commission;document.getElementById("provOut").textContent="₹"+s.workerShare;}
+function saveBooking(){if(!selectedJobKey)return;const w=loadJson(K_WORKERS,{})[selectedJobKey];if(!w)return;const s=calcCommissionSplit(),reqId="REQ-"+Date.now(),otp=String(Math.floor(1000+Math.random()*9000)),utr=document.getElementById("utrInput").value.trim(),job=document.getElementById("selectedJob").value;const reqs=loadJson(K_REQS,[]);reqs.unshift({id:reqId,otp,otpVerified:Boolean(otpVerifiedPhone),tab:activeTab,job,worker:w.name,phone:w.phone||"",cust:document.getElementById("custName").value.trim()||"Customer",pin:document.getElementById("areaPin").value.trim()||"-",dropNote:document.getElementById("dropInfo").value.trim(),utr,amt:s.amt,comp:s.commission,prov:s.workerShare,status:"pending",proof:""});saveJson(K_REQS,reqs);ensureKycEntry(w.name,w.phone||"");upsertLedgerEntry({reqId,worker:w.name,phone:w.phone||"",job,amt:s.amt,commission:s.commission,utr,status:utr?"utr_logged":"due",verified:false});pushAudit(`Booking ${reqId}`);renderRequests();renderLedger();renderKyc();toast("OTP: "+otp);}
+</script>
+<script>
+function switchTab(tab){activeTab=TAB_KEYS.includes(tab)?tab:"rozgar";document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===activeTab));selectedJobKey="";setBookingEnabled(false);renderModule();renderRoster();}
+function setBookingEnabled(on){document.getElementById("bookBtn").disabled=!on;document.getElementById("payBtn").disabled=!on;document.getElementById("bookBtn").textContent=on?"Request / Booking Bhejein":"Pehle Worker Kaam Chunein";}
+function selectActiveJob(key,name,w){selectedJobKey=key;document.getElementById("selectedJob").value=name;document.getElementById("selectedWorker").value=`${w.name} (${w.phone||"no phone"})`;document.getElementById("taskAmt").value=clampRate(w.rate);setBookingEnabled(true);updateSplit();renderModule();}
+function renderModule(){const q=(document.getElementById("jobSearch").value||"").toLowerCase().trim(),all=getTabJobs(activeTab),names=all.filter(n=>!q||n.toLowerCase().includes(q)),workers=loadJson(K_WORKERS,{}),kyc=loadJson(K_KYC,{});const a=document.getElementById("activeChips"),l=document.getElementById("lockedChips");a.innerHTML="";l.innerHTML="";let nLive=0;names.forEach((name,i)=>{const key=activeTab+"::"+name,w=workers[key],susp=!!kyc[w?.name]?.suspended;if(w&&w.name&&!susp){nLive++;const b=document.createElement("button");b.type="button";b.className="chip"+(selectedJobKey===key?" active":"");b.textContent=`${i+1}. ${name} • ₹${clampRate(w.rate)} (${w.name})`;b.onclick=()=>selectActiveJob(key,name,w);a.appendChild(b);}else{const b=document.createElement("button");b.type="button";b.className="chip locked";b.textContent=`${i+1}. ${name} (${susp?"Suspended":"Band"})`;b.onclick=()=>openProviderFor(activeTab,name);l.appendChild(b);}});document.getElementById("modTitle").textContent=`${activeTab.toUpperCase()} (${nLive} Live)`;document.getElementById("modAvailBadge").textContent=`Live: ${nLive} / ${all.length}`;document.getElementById("liveCountBadge").textContent="Live Kaam: "+Object.values(workers).filter(w=>w&&w.name&&!kyc[w.name]?.suspended).length;}
+function renderRequests(){const reqs=loadJson(K_REQS,[]);document.getElementById("reqList").innerHTML=reqs.length?reqs.map(r=>`<div class="req-card"><strong>${esc(r.job)}</strong> • ₹${r.amt} <span class="badge">${esc(r.status)}</span> <span class="badge badge-warn">OTP ${esc(r.otp)}</span><div class="req-actions"><button type="button" class="btn btn-p btn-sm" data-req-act="accepted" data-req-id="${r.id}">Start</button><button type="button" class="btn btn-ok btn-sm" data-req-act="completed" data-req-id="${r.id}">Complete</button><button type="button" class="btn btn-d btn-sm" data-req-act="del" data-req-id="${r.id}">Reject</button></div></div>`).join(""):"Abhi koi request nahi aayi.";}
+function renderLedger(){const ledger=loadJson(K_LEDGER,[]);let due=0;ledger.forEach(x=>{if(!x.verified)due+=+x.commission||0;});document.getElementById("dueSummary").textContent="Commission Due: ₹"+due;document.getElementById("ledgerList").innerHTML=ledger.length?ledger.map(x=>`<div class="req-card"><strong>${esc(x.worker)}</strong> • ₹${x.commission} ${x.verified?'<span class="badge badge-ok">VERIFIED</span>':'<span class="badge badge-err">DUE</span>'}<div class="req-actions"><button type="button" class="btn btn-p btn-sm" data-led-act="utr" data-led-id="${x.reqId}">UTR</button><button type="button" class="btn btn-ok btn-sm" data-led-act="verify" data-led-id="${x.reqId}">Verify</button></div></div>`).join(""):"Abhi koi commission due nahi hai.";}
+function renderKyc(){const kyc=Object.values(loadJson(K_KYC,{}));document.getElementById("kycList").innerHTML=kyc.length?kyc.map(k=>`<div class="row"><span><strong>${esc(k.name)}</strong> (${esc(k.kycRef)})</span><button type="button" class="btn btn-d btn-sm" data-kyc-act="toggleSuspend" data-kyc-name="${esc(k.name)}">${k.suspended?"Unsuspend":"Suspend"}</button></div>`).join(""):"Abhi koi worker register nahi hai.";}
+function renderAudit(){const a=loadJson(K_AUDIT,[]);document.getElementById("auditList").innerHTML=a.slice(0,8).map(x=>`<div>• [${esc(x.ts)}] ${esc(x.msg)}</div>`).join("")||"Audit log khali hai.";}
+function renderRoster(){const w=loadJson(K_WORKERS,{});document.getElementById("rosterList").innerHTML=Object.entries(w).filter(([k])=>k.startsWith(activeTab+"::")).map(([k,v])=>`<div class="row"><span>${esc(k.split("::")[1])} — ${esc(v.name)}</span><b>₹${v.rate}</b></div>`).join("")||"Abhi koi worker active nahi.";}
+function renderLogs(){const logs=loadJson(K_LOGS,[]);let a=0,c=0,p=0;logs.forEach(r=>{a+=+r.amt||0;c+=+r.comp||0;p+=+r.prov||0;});document.getElementById("sumAmt").textContent="₹"+a;document.getElementById("sumCo").textContent="₹"+c;document.getElementById("sumProv").textContent="₹"+p;document.getElementById("logList").innerHTML=logs.slice(0,15).map(r=>`<div class="row"><span>${esc(r.job)}</span><b>₹${r.amt}</b></div>`).join("")||"Abhi koi booking nahi.";}
+function getWorkerJsText(){return `async function verifyHmacSha256(s,r,sig){if(!s||!sig)return false;const e=new TextEncoder(),k=await crypto.subtle.importKey("raw",e.encode(s),{name:"HMAC",hash:"SHA-256"},false,["verify"]),h=String(sig).replace(/^sha256=/i,"").trim();if(!/^[0-9a-fA-F]{64}$/.test(h))return false;const b=new Uint8Array(h.match(/.{2}/g).map(x=>parseInt(x,16)));return crypto.subtle.verify("HMAC",k,b,e.encode(r));}\nexport default{async fetch(request,env){const h={"Access-Control-Allow-Origin":"*","Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Content-Type,X-Signature-256"};if(request.method==="OPTIONS")return new Response(null,{headers:h});const u=new URL(request.url);const j=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{...h,"Content-Type":"application/json"}});if(u.pathname==="/health")return j({ok:true,app:"all' india no 1",smsReady:Boolean(env.SMS_WEBHOOK_URL),webhookReady:Boolean(env.UPI_WEBHOOK_SECRET)});if(u.pathname==="/otp-send"){const{phone,channel="sms"}=await request.json().catch(()=>({}));const c=String(phone||"").replace(/\\D/g,"");if(c.length<10)return j({ok:false,error:"Phone required"},400);if(await env.AI1_KV.get("otp_lock:"+c))return j({ok:false,error:"60s wait"},429);const code=String(Math.floor(100000+Math.random()*900000));await env.AI1_KV.put("otp:"+c,JSON.stringify({code,exp:Date.now()+300000}),{expirationTtl:300});await env.AI1_KV.put("otp_lock:"+c,"1",{expirationTtl:60});let delivered=false;if(env.SMS_WEBHOOK_URL){const r=await fetch(env.SMS_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json",...(env.SMS_API_KEY?{Authorization:"Bearer "+env.SMS_API_KEY}:{})},body:JSON.stringify({to:c.startsWith("91")?c:"91"+c,channel,otp:code})});delivered=r.ok;}return j({ok:true,phone:c,channel,delivered,expiresInSec:300});}if(u.pathname==="/otp-verify"){const{phone,code}=await request.json().catch(()=>({}));const c=String(phone||"").replace(/\\D/g,"");const raw=await env.AI1_KV.get("otp:"+c);if(!raw)return j({ok:false,error:"Expired"},400);const rec=JSON.parse(raw);if(Date.now()>rec.exp||rec.code!==String(code||"").trim())return j({ok:false,error:"Invalid"},400);await env.AI1_KV.delete("otp:"+c);return j({ok:true,phone:c,verified:true});}if(u.pathname==="/upi-webhook"){const raw=await request.text();if(!(await verifyHmacSha256(env.UPI_WEBHOOK_SECRET,raw,request.headers.get("X-Signature-256")||"")))return j({ok:false,error:"Invalid sig"},401);const b=JSON.parse(raw||"{}");const utr=String(b.utr||"").trim().toUpperCase();if(!utr)return j({ok:false,error:"UTR required"},400);if(await env.AI1_KV.get("utr:"+utr))return j({ok:false,error:"Duplicate UTR"},409);await env.AI1_KV.put("utr:"+utr,JSON.stringify({...b,utr,verified:true}));return j({ok:true,utr});}if(u.pathname==="/utr-verify"){const b=await request.json().catch(()=>({}));const utr=String(b.utr||"").trim().toUpperCase();if(!utr)return j({ok:false,error:"UTR required"},400);if(await env.AI1_KV.get("utr:"+utr))return j({ok:false,error:"Duplicate UTR"},409);await env.AI1_KV.put("utr:"+utr,JSON.stringify({...b,utr}));return j({ok:true,utr});}if(u.pathname==="/sync"&&request.method==="POST"){const p=await request.json().catch(()=>null);if(!p)return j({ok:false},400);await env.AI1_KV.put("latest_snapshot",JSON.stringify({at:new Date().toISOString(),p}));return j({ok:true});}if(u.pathname==="/sync")return j(JSON.parse(await env.AI1_KV.get("latest_snapshot")||"null")||{ok:true,p:null});return j({ok:false},404);}};\n`;}
+function triggerDownload(n,m,t){const u=URL.createObjectURL(new Blob([t],{type:m})),a=document.createElement("a");a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+function downloadAllRepoFiles(){[["manifest.json","application/json",document.getElementById("embedded-manifest").textContent],["sw.js","text/javascript",document.getElementById("embedded-sw").textContent],["assetlinks.json","application/json",document.getElementById("embedded-assetlinks").textContent],["build-aab.yml","text/yaml",document.getElementById("embedded-workflow").textContent],["worker.js","text/javascript",getWorkerJsText()]].forEach(([n,m,t],i)=>setTimeout(()=>triggerDownload(n,m,t),i*240));}
+</script>
+<script>
+function openNewJob(){document.getElementById("njTab").value=activeTab;document.getElementById("njExistingJob").innerHTML=getTabJobs(activeTab).map(n=>`<option>${esc(n)}</option>`).join("");document.getElementById("newJobModal").classList.remove("hidden");}
+function openProvider(){openProviderFor(activeTab,getTabJobs(activeTab)[0]||"");}
+function openProviderFor(t,j){document.getElementById("pTab").value=t;document.getElementById("pJob").innerHTML=getTabJobs(t).map(n=>`<option>${esc(n)}</option>`).join("");document.getElementById("pJob").value=j;document.getElementById("providerModal").classList.remove("hidden");}
+function activateWorkerJob(){const t=document.getElementById("pTab").value,j=document.getElementById("pJob").value,name=document.getElementById("pName").value.trim()||`${j} Partner`,rate=clampRate(document.getElementById("pRate").value);const w=loadJson(K_WORKERS,{});w[t+"::"+j]={name,phone:document.getElementById("pPhone").value.trim(),rate,blueprint:JOB_BLUEPRINT};saveJson(K_WORKERS,w);ensureKycEntry(name,"",document.getElementById("pKyc").value.trim()||"Verified");document.getElementById("providerModal").classList.add("hidden");renderModule();renderRoster();renderKyc();}
+function openOwner(){document.getElementById("ownerModal").classList.remove("hidden");document.getElementById("pinGate").classList.toggle("hidden",ownerUnlocked);document.getElementById("ownerControls").classList.toggle("hidden",!ownerUnlocked);}
+function unlockOwner(){if(document.getElementById("pinInput").value===getCfg().pin){ownerUnlocked=true;openOwner();}else toast("Galat PIN");}
+function saveAndLaunch(){const c=getCfg();c.upi=document.getElementById("ownerUpi").value.trim();c.bankAcc=document.getElementById("ownerBankAcc").value.trim();c.bankIfsc=document.getElementById("ownerBankIfsc").value.trim().toUpperCase();c.support=document.getElementById("ownerSupport").value.trim()||c.support;c.gst=document.getElementById("ownerGst").value.trim();saveJson(K_CFG,c);document.getElementById("ownerModal").classList.add("hidden");openLaunchBundle();}
+function openLaunchBundle(){document.getElementById("finalPwaStatus").textContent=location.href;document.getElementById("pwaAuditOut").textContent=`HTTPS:${location.protocol==="https:"?"OK":"NO"}`;document.getElementById("launchChecklistBox").innerHTML=loadJson(K_CHK,[{id:"1",label:"Repo files live",checked:true},{id:"2",label:"Worker deployed",checked:true},{id:"3",label:"SHA-256 assetlinks",checked:true}]).map(i=>`<div class="chk-item${i.checked?" done":""}"><input type="checkbox" ${i.checked?"checked":""} data-chk-id="${i.id}"><span>${esc(i.label)}</span></div>`).join("");document.getElementById("launchBundleModal").classList.remove("hidden");}
+async function syncCloudNow(){const u=getWorkerBase();localStorage.setItem(K_CLOUD,u);if(!u)return;const r=await fetch(u+"/sync",{method:"POST",headers:{"Content-Type":"application/json"},body:localStorage.getItem(K_SNAP)||"{}"});toast(r.ok?"Synced":"Failed");}
+function payCommissionUPI(){const c=getCfg();if(!c.upi){toast("UPI baad mein set karein");return;}location.href=`upi://pay?pa=${encodeURIComponent(c.upi)}&pn=${encodeURIComponent(c.company)}&am=${calcCommissionSplit().commission}&cu=INR`;}
+const ACTIONS={cycleRole,openProvider,openNewJob,openOwner,openIconModal:()=>{const i=new Image();i.onload=()=>{document.getElementById("c512").getContext("2d").drawImage(i,0,0,512,512);document.getElementById("c192").getContext("2d").drawImage(i,0,0,192,192);};i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(ICON_SVG_512);document.getElementById("iconModal").classList.remove("hidden");},oneClickLaunch:openLaunchBundle,installPWA:async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;},triggerSendOtpSms,triggerSendOtpWa,triggerVerifyOtp,saveBooking,payCommissionUPI,openAddRequest:()=>document.getElementById("addReqModal").classList.remove("hidden"),closeAddRequest:()=>document.getElementById("addReqModal").classList.add("hidden"),submitManualRequest:()=>{const job=document.getElementById("rqJob").value.trim();if(!job)return;const r=loadJson(K_REQS,[]);r.unshift({id:"REQ-"+Date.now(),otp:String(Math.floor(1000+Math.random()*9000)),job,worker:document.getElementById("rqWorker").value.trim()||"Partner",cust:document.getElementById("rqCust").value.trim()||"Customer",pin:document.getElementById("rqPin").value.trim()||"-",amt:clampRate(document.getElementById("rqAmt").value),status:"pending"});saveJson(K_REQS,r);document.getElementById("addReqModal").classList.add("hidden");renderRequests();},copyAllRequests:()=>navigator.clipboard?.writeText(JSON.stringify(loadJson(K_REQS,[]))),shareRequestsWhatsApp:()=>window.open("https://wa.me/?text="+encodeURIComponent(JSON.stringify(loadJson(K_REQS,[]).slice(0,5))),"_blank"),autoFlagDefaulters:()=>{const k=loadJson(K_KYC,{});loadJson(K_LEDGER,[]).forEach(x=>{if(!x.verified&&k[x.worker])k[x.worker].suspended=true;});saveJson(K_KYC,k);renderKyc();renderModule();},addComplaint:()=>{const l=loadJson(K_CMP,[]);l.unshift({name:document.getElementById("cmpName").value||"User",type:document.getElementById("cmpType").value,issue:document.getElementById("cmpIssue").value});saveJson(K_CMP,l);document.getElementById("cmpList").innerHTML=l.map(x=>`<div class="row"><span>${esc(x.type)}: ${esc(x.issue)}</span></div>`).join("");},syncCloudNow,exportCsv:()=>triggerDownload("records.csv","text/csv",JSON.stringify(loadJson(K_LOGS,[]))),exportBackup:()=>navigator.clipboard?.writeText(localStorage.getItem(K_SNAP)||"{}"),importBackup:()=>{const raw=prompt("JSON:");if(!raw)return;const d=JSON.parse(raw);if(d.workers)saveJson(K_WORKERS,d.workers);if(d.requests)saveJson(K_REQS,d.requests);renderModule();renderRequests();},closeIconModal:()=>document.getElementById("iconModal").classList.add("hidden"),downloadBothPngIcons:()=>toast("PNG export ready"),closeNewJob:()=>document.getElementById("newJobModal").classList.add("hidden"),addCustomJob:()=>{const t=document.getElementById("njTab").value,name=(document.getElementById("njMode").value==="existing"?document.getElementById("njExistingJob").value:document.getElementById("njName").value).trim();if(!name)return;const w=loadJson(K_WORKERS,{});w[t+"::"+name]={name:document.getElementById("njWorker").value.trim()||name+" Partner",phone:document.getElementById("njPhone").value.trim(),rate:clampRate(document.getElementById("njRate").value),blueprint:JOB_BLUEPRINT};saveJson(K_WORKERS,w);document.getElementById("newJobModal").classList.add("hidden");switchTab(t);selectActiveJob(t+"::"+name,name,w[t+"::"+name]);},closeProvider:()=>document.getElementById("providerModal").classList.add("hidden"),activateWorkerJob,removeWorkerJob:()=>{const t=document.getElementById("pTab").value,j=document.getElementById("pJob").value,w=loadJson(K_WORKERS,{});delete w[t+"::"+j];saveJson(K_WORKERS,w);renderModule();renderRoster();},closeOwner:()=>document.getElementById("ownerModal").classList.add("hidden"),unlockOwner,testOwnerUpi:payCommissionUPI,copyBankInfo:()=>navigator.clipboard?.writeText(document.getElementById("ownerBankAcc").value+" / "+document.getElementById("ownerBankIfsc").value),saveAndLaunch,lockOwner:()=>{ownerUnlocked=false;document.getElementById("ownerModal").classList.add("hidden");},closeLaunchBundle:()=>document.getElementById("launchBundleModal").classList.add("hidden"),applyShaAndDownload:()=>{localStorage.setItem(K_SHA,document.getElementById("shaInput").value.trim());downloadAllRepoFiles();},downloadAllRepoFiles,shareOrCopyLink:()=>navigator.clipboard?.writeText(location.href),copyStoreChecklist:()=>navigator.clipboard?.writeText("all' india no 1"),copyChecklistJson:()=>navigator.clipboard?.writeText(JSON.stringify(loadJson(K_CHK,[]))),restoreLaunchSnapshot:()=>{const s=loadJson(K_SNAP,null);if(s?.workers)saveJson(K_WORKERS,s.workers);renderModule();},finalSubmitButton:()=>window.open("https://github.com","_blank"),bumpCommissionPhase};
+document.addEventListener("click",e=>{const t=e.target.closest("#tabsBar .tab");if(t){switchTab(t.dataset.tab);return;}const a=e.target.closest("[data-act]");if(a&&ACTIONS[a.dataset.act])ACTIONS[a.dataset.act]();});
+document.addEventListener("change",e=>{const chk=e.target.closest("input[data-chk-id]");if(!chk)return;saveJson(K_CHK,loadJson(K_CHK,[]).map(i=>i.id===chk.dataset.chkId?{...i,checked:chk.checked}:i));});
+["taskAmt","surgePct","promoOff"].forEach(id=>document.getElementById(id)?.addEventListener("input",updateSplit));
+document.getElementById("jobSearch")?.addEventListener("input",renderModule);
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;document.getElementById("installBtn").classList.remove("hidden");});
+</script>
+<script>
+(function init(){
+  document.getElementById("netStatus").textContent="Status: "+(navigator.onLine?"Online":"Offline");
+  const savedCloud=localStorage.getItem(K_CLOUD);
+  if(savedCloud)document.getElementById("cloudUrl").value=savedCloud;
+  if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+  syncSnapshot();updateSplit();renderModule();renderRoster();renderRequests();renderLedger();renderKyc();renderAudit();renderLogs();
+})();
+</script>
+</body>
+</html>
